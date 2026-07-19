@@ -1,0 +1,2356 @@
+# Student Checklist
+
+**Student Tasks**
+
+[x] Save Template as a new file renaming it for the current unit/week.  
+[x] Update Course Name  
+[x] Update Unit Number  
+[x] Update Title  
+[x] Update Subtitle  
+[x] Update Due Date  
+[x] Update Reading Assignment  
+[x] Update Assignment Text  
+[x] Update Focus Excerpt  
+[x] Update Rubric  
+[x] Update Personal Requirements  
+
+---
+
+# Context  
+
+- Attached File(s):
+  - **Content file(s)**: Textbooks not available to AI. Content has been pasted into the `Proprietary or Obfuscated Text` section.
+- **Course Name**: CS 2204 (UoPeople)  
+- **Unit Number**: 6  
+- **Assignment Type**: Discussion Forum Post - Computer Science  
+- **Title**: CS 2204 Unit 6 Discussion Assignment  
+- **Subtitle**: Multi-Tiered Communication Security: Integrating TLS/SSL with Decentralized Peer-to-Peer Messaging
+- **Editor Target**: Brightspace->TinyMCE forum post editor.  
+- **Due Date**: 2026-07-29.  
+- **Purpose of this Markdown**:
+  - to provide specs for a `Response` that satisfies the `Assignment Text`, `Focus Excerpt` & `Rubric`.  
+  - to request AI assistance in creation of the required `Response`.
+
+---
+
+## Reading Assignment
+
+**Reading Assignment Text**
+
+As you go through the readings and watch the videos, consider the following:
+
+1. How can session layer protocols adapt to dynamic network conditions, such as fluctuations in bandwidth or changes in network topology, to ensure seamless communication and efficient resource utilization?
+2. What strategies can be employed to balance the trade-offs between data compression and encryption in the presentation layer, considering factors such as performance, compatibility, and scalability, to optimize network bandwidth utilization and storage efficiency without compromising security?
+
+### Source Declarations
+
+**Textbook**  
+
+**Read**
+1. Padhye, Sahadeo., (2019) Introduction to Cryptography. Taylor & Francis Group. (Content pasted into the `Proprietary or Obfuscated Text` section below.)
+  - Chapter 1: Overview of Cryptography
+    - Section 1.2: Goals of Cryptography (pp.3 – pp.4)
+      The above section explains confidentiality, integrity, authentication, and non-repudiation, which safeguard sensitive information from unauthorized access, tampering, and forgery
+  - Chapter 7: Block Ciphers
+    - Section 7.5: Data Encryption Standard (DES) (pp.130 -pp.134)
+    - Section 7.6: Advanced Encryption Standard (AES) (pp.135 – pp.141)
+      The above sections explain the 56-bit key’s vulnerabilities in encryption and how AES, with 128-, 192-, and 256-bit keys, provides stronger security and efficiency.
+  - Chapter 8: Hash Function
+    - Section 8.2.3: Message Authentication Codes (MAC) (pp.147 – pp.150)
+    - Section 8.2.4: Digital Signature (pp.151 – pp.152)
+      The above sections explain how data integrity and authenticity are ensured through a unique code based on a secret key, while asymmetric cryptography provides authentication and non-repudiation to prevent unauthorized modifications.
+  - Chapter 9: Public Key Cryptosystem
+    - Section 9.3: RSA Cryptosystem (pp.173 – pp.175)
+      The section explains how a pair of public and private keys ensures secure data transmission, confidentiality, authentication, and digital signatures through the difficulty of factoring large prime numbers.
+  - Chapter 10: Digital Signature
+    - Section 10.3: Digital Signature in Practice (pp.209 – pp.220)
+      The above section explains the authenticity and integrity of a digital message or document using asymmetric encryption. It ensures non-repudiation, allowing the recipient to confirm the sender’s identity and detect any alterations.
+
+2. Sadiqui, A. (2020). Computer Network Security, John Wiley & Sons, Incorporated. (Content pasted into the `Proprietary or Obfuscated Text` section below.)
+  - Chapter 8: Cryptography (pp.143 -pp.159)
+    - The above chapter explains that Cryptography is the practice of securing information through mathematical techniques like encryption and hashing to protect data from unauthorized access. It ensures confidentiality, integrity, and authentication in communication and digital transactions.
+
+3. Singh, G.D., Michael Vinod, M, & Anandh, V. (2018). CCNA Security 210-260 Certification Guide: Build Your Knowledge of Network Security and Pass Your CCNA Security Exam. (Content pasted into the `Proprietary or Obfuscated Text` section below.)
+  - Chapter 4: Deep Diving into Cryptography
+    - Section: Encryption Algorithms (pp.81 – pp.82)
+    - Section: Cryptographic Systems (pp. 85 – pp.87)
+      The above sections explain the use of encryption algorithms to secure data by converting plaintext into ciphertext, ensuring confidentiality and integrity. These systems rely on mathematical techniques like symmetric and asymmetric encryption to protect information from unauthorized access. Encryption algorithms, play a crucial role in safeguarding digital communication and transactions.
+
+4. Mulder, V., Mermoud, A., Lenders, V., & Tellenbach, B. (Eds.). (2023). Trends in Data Protection and Encryption Technologies. Springer. (Content pasted into the `Proprietary or Obfuscated Text` section below.)
+  - Read Part I: Encryption Foundations
+    - Section 3 – Asymmetric Encryption (pp.11 till pp. 15)
+  - Read Part II: Low Level Applications
+    - Section 11 – Functional Encryption (pp.55 till pp. 59) 
+  - These two parts of the book cover another two essential topics for this unit, the Encryption Foundations and Low-Level Applications. Specifically, you will read these sections:
+  - Asymmetric Encryption is also known as public-key cryptography, asymmetric encryption uses a pair of keys (public and private) to encrypt and decrypt data. The public key is shared openly for encryption, while the private key is kept secret for decryption, providing secure communication and digital signatures in a decentralized manner.1. Padhye, Sahadeo., (2019) Introduction to Cryptography. Taylor & Francis Group. (Content pasted below.)
+  - Functional encryption is an advanced cryptographic technique that allows fine-grained access control to encrypted data based on specific functions or attributes, enabling selective data disclosure while preserving confidentiality. It enables different users to access different parts of encrypted data based on their authorization levels or specific needs, enhancing privacy and security in data sharing scenarios.
+
+**Proprietary or Obfuscated Text**
+
+- Chapter 1 Overview of Cryptography:
+
+Relavent Content
+  - Section 1.2 Goals of Cryptography (pp.3 – pp.4)
+  
+```
+1.2 Goals of CryptographyThere are four basic goals of cryptography. These goals are abbreviated as
+‘PAIN’, where P stands for Privacy (also known as confidentiality); A stands
+for Authentication; I stands for Integrity, and N stands for Non-repudiation. In
+addition to these basic goals, access control is now also considered to be one of
+the goals. We define each goal assuming a communication between a sender Sand receiver R. Privacy/Confidentiality–No one except the authorized users S and Rshould be able to see/detect the message communicated between them.
+Secrecy is a term synonymous to privacy and confidentiality. In general
+we use the term privacy and confidentiality as synonyms. In particular,
+privacy refers to an individuals right to control access to their personal
+information where confidentiality refers to how private information provided by individuals will be protected from release. Authentication–Authentication is a service related to identification. The
+receiver R should be able to validate the actual source or origin from
+where the message has been transmitted. Two parties involved in a communication should be able to identify each other. Also, the information
+delivered over the channel should be authenticated in the sense that it
+has been generated from an authorized source. Hence, authentication is required to be checked in two views: entity (or user) authentication and
+data origin authentication. Authentication of data origin implicitly provides data integrity (altered message implies change of source/origin). Integrity–During communication no one should be able to modify, alter,
+change, or delete the message. Non-repudiation–The actual participants S and R should not be able to
+deny their involvement in the communication. Access Control–Only the legitimate users are granted access to the resources or information.
+Different cryptographic primitives have been devised to achieve these goals.
+The privacy can be achieved by applying an encryption scheme. Entity authentication can be achieved by digital signature. Integrity can be achieved by hash
+function and the goal of non-repudiation can be achieved by advanced electronic
+signature or digital signature with some additional functionality (e.g. undeniable
+signature). We will precisely discuss each of these crypto-primitives in further
+chapters.
+```
+
+- Chapter 7 Block Ciphers:
+
+Relavent Content
+  - Section 7.5: Data Encryption Standard (DES) (pp.130 -pp.134)
+
+```
+7.5 Data Encryption Standard (DES)The Data Encryption Standard (DES) originated in 1973 with IBM’s effort to develop banking security systems by a team led by Horst Feistel. The initial version
+was Lucifer, which admitted a 128-bit key size and block size but was broken. It was
+modified and submitted in response to NBS’ (currently NIST) call [122] for algorithms for protecting sensitive but unclassified data. After further modifications, it
+was designated the US government FIPS standard in 1977.
+Its design was based on a Feistel Network which later became the basis for many
+block ciphers. A Feistel Network is an iterated cipher mapping (L0, R0) to (Rr, Lr)through r-round process, (Li−1, Ri−1) →Ki (Li, Ri) as in Figure 7.9.Li−1 Ri−1Li Ri⊕f KiLi = Ri−1Ri = Li−1 ⊕ f (Ki, Ri−1)Ki is derived from KFigure 7.9: The Feistel NetworkExample 108 (2 Round Example of a Feistel Network) The encryption steps are
+L1 = R0, R1 = L0 ⊕ f (K1, R0) and L2 = R1, R2 = L1 ⊕ f (K2, R1) (7.1)and the decryption steps are
+R1 = L2, L1 = R2 ⊕ f (K2, R1) and R0 = L1, L0 = R1 ⊕ f (K1, R0) . (7.2)
+The DES takes as input 64-bit plaintext P and 56-bit key K and outputs 64bit ciphertext C. There are 16 rounds of encryption/decryption for which the round
+keys are computed using an independent key scheduling algorithm (KSA) (Subsection 7.5.3) which takes as input the key K and outputs sixteen 48-bit subkeys, Ki,i = 1, . . . , 16.
+An internal variable state is initialized with the input plaintext P and is updated
+by the Initial Permutation IP described in Table 7.2. The leftmost and rightmostpage Block Ciphers  page 133
+Table 7.5: The DES S-boxesS1 0 1 2 3 4 5 6 7 8 9 a b c d e f
+00 e 4 d 1 2 f b 8 3 a 6 c 5 9 0 7
+01 0 f 7 4 e 2 d 1 a 6 c b 9 5 3 8
+10 4 1 e 8 d 6 2 b f c 9 7 3 a 5 0
+11 f c 8 2 4 9 1 7 5 b 3 e a 0 6 dS2 0 1 2 3 4 5 6 7 8 9 a b c d e f
+00 f 1 8 e 6 b 3 4 9 7 2 d c 0 5 a
+01 3 d 4 7 f 2 8 e c 0 1 a 6 9 b 5
+10 0 e 7 b a 4 d 1 5 8 c 6 9 3 2 f
+11 d 8 a 1 3 f 4 2 b 6 7 c 0 5 e 9S3 0 1 2 3 4 5 6 7 8 9 a b c d e f
+00 a 0 9 e 6 3 f 5 1 d c 7 b 4 2 8
+01 d 7 0 9 3 4 6 a 2 8 5 e c b f 1
+10 d 6 4 9 8 f 3 0 b 1 2 c 5 a e 7
+11 1 a d 0 6 9 8 7 4 f e 3 b 5 2 cS4 0 1 2 3 4 5 6 7 8 9 a b c d e f
+00 7 d e 3 0 6 9 a 1 2 8 5 b c 4 f
+01 d 8 b 5 6 f 0 3 4 7 2 c 1 a e 9
+10 a 6 9 0 c b 7 d f 1 3 e 5 2 8 4
+11 3 f 0 6 a 1 d 8 9 4 5 b c 7 2 eS5 0 1 2 3 4 5 6 7 8 9 a b c d e f
+00 2 c 4 1 7 a b 6 8 5 3 f d 0 e 9
+01 e b 2 c 4 7 d 1 5 0 f a 3 9 8 6
+10 4 2 1 b a d 7 8 f 9 c 5 6 3 0 e
+11 b 8 c 7 1 e 2 d 6 f 0 9 a 4 5 3S6 0 1 2 3 4 5 6 7 8 9 a b c d e f
+00 c 1 a f 9 2 6 8 0 d 3 4 e 7 5 b
+01 a f 4 2 7 c 9 5 6 1 d e 0 b 3 8
+10 9 e f 5 2 8 c 3 7 0 4 a 1 d b 6
+11 4 3 2 c 9 5 f a b e 1 7 6 0 8 dS7 0 1 2 3 4 5 6 7 8 9 a b c d e f
+00 4 b 2 e f 0 8 d 3 c 9 7 5 a 6 1
+01 d 0 b 7 4 9 1 a e 3 5 c 2 f 8 6
+10 1 4 b d c 3 7 e a f 6 8 0 5 9 2
+11 6 b d 8 1 4 a 7 9 5 0 f e 2 3 cS8 0 1 2 3 4 5 6 7 8 9 a b c d e f
+00 d 2 8 4 6 f b 1 a 9 3 e 5 0 c 7
+01 1 f d 8 a 3 7 4 c 5 6 b 0 e 9 2
+10 7 b 4 1 9 c e 2 0 6 a d f 3 5 8
+11 2 1 e 7 4 a 8 d f c 9 0 3 5 6 b7.5.3 Key ScheduleThe 64-bit key K is input as a 8-byte block of which the bits 8, 16, . . . , 64 are to
+assure that each byte is of odd parity. The DES key scheduling algorithm (KSA) first
+extracts the 56-bit key K from 64-bit input key data by applying a permutation PC1
+: {0, 1}64 → {0, 1}28 × {0, 1}28, called Permuted Choice 1 (described in Table 7.6),
+on it. The result is then split into two 28-bit halves C0 and D0 which are then updated
+asCi = LSri (Ci−1) and Di = LSri (Di−1) (7.5)
+where LSri is the left circular shift by ri bits and ri are as follows:round 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16ri 1 1 2 2 2 2 2 2 1 2 2 2 2 2 2 1 (7.6)
+It then concatenates Ci and Di and applies a permutation PC2 : {0, 1}28 × {0, 1}28 →
+{0, 1}48, called Permuted Choice 2 (described in Table 7.6), which contracts (drops
+4 bits from each half) and then permutes to output the 48-bit round key Ki.page 134  Introduction to CryptographyTable 7.6: PC1 and PC2
+57 49 41 33 25 17 9 63 55 47 39 31 23 15
+1 58 50 42 34 26 18 7 62 54 46 38 30 22
+10 2 59 51 43 35 27 14 6 61 53 45 37 29
+19 11 3 60 52 44 36 21 13 5 28 20 12 4
+14 17 11 24 1 5 3 28
+15 6 21 10 23 19 12 4
+26 8 16 7 27 20 13 2
+41 52 31 37 47 55 30 40
+51 45 33 48 44 49 39 56
+34 53 46 42 50 36 29 327.5.4 DES VariantsMany cryptographers believed 56-bit key size was too small for security and proposed variations in the original DES with longer keys to achieve a better brute force
+security while still enjoying the implementation efficiency provided by DES. Most
+notable among these variations were DESX and TDES which we describe below.7.5.5 DESXDESX was proposed by Ron Rivest in 1984 to increase the security of DES against
+exhaustive key search. DESX takes as input 64-bit plaintext P and 184-bit key K and
+outputs 64-bit ciphertext C. K is parsed as K1‖K2‖K3, where K1 and K3 are 64-bit
+subblocks and K2 is a 56-bit subblock. The ciphertext C is then given byC := DESX(K1,K2,K3)(P) := K3 ⊕ DESK2 (K1 ⊕ P) . (7.7)
+By taking K1 = K3 = 0, DESX results in the original DES to maintain backward
+compatibility. The step K1 ⊕ · is an example of pre-whitening and the step K3 ⊕ · is
+an example of post-whitening. In some implementations, the 184-bit key is derived
+from a 128-bit key and in some others K3 is a strong one-way function of K1 andK2. Even though the key size is 184, the effective security of DESX is only 120-bits.
+Further, if 2x plaintext-ciphertext pairs are available to the attacker, then the attack
+complexity reduces to 120 − x.7.5.6 TDESIt was observed early on that DES was an idempotent cryptosystem. That is, if EKand DK denote the encryption and decryption operations of DES with a key K, then
+for two independent keys K1 and K2, the product ciphers defined by EK2 ◦ EK1 andDK2 ◦ EK1 did not reduce to EK3 for any key K3. This motivated researchers to consider n-fold products of DES to increase the security of DES against exhaustive key
+search by taking longer keys. But due the 64-bit block size, taking very large n was
+not productive while for n = 2, the meet-in-the-middle attack, proposed by Diffie &
+Hellman in 1977, reduced the effective security to be of order 256 operations.
+In 1999, IBM proposed TDES popularly known as triple DES and also denoted
+by 3DES which was an “encrypt-decrypt-encrypt” product, EK3 ◦ DK2 ◦ EK1 , of DES
+and somewhat prevented the meet-in-the-middle attack. TDES has block size 64 and
+```
+
+Relavent Content
+  - Section 7.6: Advanced Encryption Standard (AES) (pp.135 – pp.141)
+
+```
+7.6 Advanced Encryption Standard (AES)On noting the advances in cryptanalysis of the data encryption standard (DES), in
+1997, NIST issued a call for proposal [123] for its replacement, the advanced encryption standard (AES) [124] which would be a 128-bit block cipher admitting key
+sizes of 128, 192, and 256 bits. 21 algorithms were submitted of which 15 entries
+were accepted for the first round. 5 algorithms were selected for the second round
+from which Joan Daemen and Vincent Rijmen’s Rijndael [51] was selected as winner and was designated AES after some modifications.
+The submissions were required to have a reasonably sound mathematical basis, have a pseudorandom output ciphertext, support variable key sizes and block
+sizes, implementable on a wide variety of platforms, and must be either unpatented
+or require no licensing and be available royalty-free world-wide. The submissions
+were evaluated based on their security as compared with other submissions and security concerns raised by the security community, their computation efficiency on
+both software and hardware, and their memory requirements, among various other
+parameters.
+The operations in Rijndael were based on finite field (GF(28)) arithmetic and
+were implemented using only very simple operations: table lookup, XOR, and shift
+operations. It is a substitution-permutation network (SPN) where layers of S-box
+substitution and diffusion are iterated over rounds.
+Though Rijndael supported many key sizes and block sizes, the AES was standardized to have a block size of 128 bits, key sizes of 128, 192, and 256 bits, and
+have respective number of rounds (Nr) 10, 12, or 14.
+We describe the 128-bit key size version of the AES below. The other versions
+are similar and details are available in [51].
+The 128-bit input (plaintext/key) b0b1 . . . b127 is expressed as 16 bytesB0B1 . . . B15 where Bi = b8ib8i+1 . . . b8i+7. These bytes are then represented by 4-byte
+words (called state) w0w1w2w3 where wi = B4iB4i+1B4i+2B4i+3 which are also represented as the 4 × 4 array (7.8) with each word wi forming a column of the array. So,
+in AES-128 algorithm, a plaintext/ciphertext and input/output of each round looks
+like array (7.8).B0B1B2B3B4B5B6B7B8B9B10B11B12B13B14B15 (7.8)page 140  Introduction to Cryptography(round constant) is given byRC[1] = 1RC[i] = 2 × RC[i − 1] for i > 1
+In polynomial representation, we can express the round constant asRC[1] = 1 and RC[i] = x × RC[i − 1] in GF(28).
+Thus, 10 round constant are obtained asRC[1] = 1 = 00000001, RC[2] = x = 00000010, RC[3] = x2 = 00000100,RC[4] = x3 = 00001000, RC[5] = x4 = 00010000, RC[6] = x5 = 00100000,RC[7] = x6 = 01000000, RC[8] = x7 = 10000000, RC[9] = x8 = x4 + x3 + x +1 = 00011011,RC[10] = x9 = x5 + x4 + x2 + x = 00110110.K0
+0K0
+1K0
+2K0
+3K0
+4K0
+5K0
+6K0
+7K0
+8K0
+9K0
+10K0
+11K0
+12K0
+13K0
+14K0
+15K1
+0K1
+1K1
+2K1
+3K1
+4K1
+5K1
+6K1
+7K1
+8K1
+9K1
+10K1
+11K1
+12K1
+13K1
+14K1
+15K10
+0K10
+1K10
+2K10
+3K10
+4K10
+5K10
+6K10
+7K10
+8K10
+9K10
+10K10
+11K10
+12K10
+13K10
+14K10
+15. . . . . . . . .⊕SRC ⊕⊕The 0th round key K0 is given byK0j = Kj for 0 ≤ j ≤ 15.
+The ith round key Ki, 1 ≤ i ≤ 10, is given byKij = Ki−1j ⊕ Kij−4 for 4 ≤ j ≤ 15 andKi0Ki1Ki2Ki3 = X(S(R(Ki−1
+12 Ki−1
+13 Ki−1
+14 Ki−1
+15 ))) ⊕Ki−1
+0 Ki−1
+1 Ki−1
+2 Ki−1
+3where R, X and S are ROTWORD, XORWORD and
+SUBWORD respectivelyFigure 7.16: The AES Key ScheduleIn terms of words, for a given initial cipher key K0 = (w0, w1, w2, w3), the ith
+round keys Ki = (w4iw4i+1w4i+2w4i+3), i = 1, 2, 3...10 are generated recursively as
+follows:
+1. w4i+l = w4(i−1)+l ⊕ w4i+l−1, for l = 1, 2, 3.
+2. w4i = w4(i−1) ⊕ X(S(R(w4i−1))), where R, S, and X are RotWord, SubWordand XorWord transformation respectively as defined above.page Block Ciphers  1417.6.5 AES–DecryptionEvery operation in the AES encryption is invertible and during decryption these inverse operations with some modifications are used in the same order as for encryption
+with modified round keys.
+During decryption, the KSA cannot directly generate round keys in reverse order
+so either all round keys must be stored or the ‘final’ state must be pre-computed and
+then work backwards from that, which means extra time is required from getting key
+to start of first decryption.7.7 Exercises1. Let the block cipher be defined as in definition 7.1. Then, find how many
+possible E and EK are there?
+2. Let P1, P2, . . . , Pp ∈ P and K ∈ K. Let Ki ⊆ K, 1 ≤ i ≤ p, be defined byKi := {K′ ∈ K | EK′ (Pj) = EK (Pj) for all 1 ≤ j ≤ i} .(a) What is the size |Ki| of the set Ki?
+(b) What is the smallest p for which |Kp| = 1?
+3. Decrypt the ciphertext 100111100101 using ECB mode and CBC mode. Use
+the permutation with block length 3 and the key( 1 2 3
+3 1 2). For the CBC
+mode, use the initialization vector: 100.
+4. Decrypt the ciphertext 111100001010101 using OFB mode and CFB mode.
+Use the permutation with block length 4 and key( 1 2 3 4
+4 1 2 1). Choose
+the message block length r = 3 and the initialization vector as 0100.
+5. Encrypt the plaintext 110011001100 using ECB mode, CBC mode, CFB
+mode and OFB mode. Use the permutation with block length 3 and key( 1 2 3
+2 3 1). The initialization vector for CBC, CFB and OFB mode is001.For OFB mode and CFB mode choose r = 2.
+6. Show the result of passing 110110 through S-box 2, S-box 3, S-box 6, and
+S-box 7.
+7. In DES prove that the complement of the ciphertext C obtained using the keyK and message m is same as the ciphertext obtained by using the complement
+of the key K with complement of the message m .
+8. Why is mixing transformation needed in AES but not in DES?
+```
+
+- Chapter 8: Hash Function
+
+Relavent Content:
+  - Section 8.2.3: Message Authentication Codes (MAC) (pp.147 – pp.150)
+
+```
+8.2.3 Message Authentication Codes (MAC)
+Using MDC, we can only check the integrity of the message. To check integrity and
+authentication both, a Message Authentication Code (MAC) is used. A MAC is an
+electronic value, number, or binary string depending upon the specific message and
+a specific secret key sent along with the message. For a secure communication, users
+share the message, MAC of the message and a common secret key. Equality of the
+received MAC and computed MAC (using the received message and the shared secret
+key) ensures both integrity and authentication. The secret key is shared using some
+secure channel.
+Suppose a communication between Alice (sender) and Bob (receiver) has been
+established. It has been assumed that during the setup, prior to the communication,
+page 148  Introduction to Cryptography
+Alice and Bob both have shared the same secret key. The MAC supports the security
+of communication in the following way:
+1. Alice forwards the message appending its MAC with it.
+2. Receiving the message and the MAC, Bob computes MAC on the received
+message using the shared secret key.
+3. Bob then checks equality between the received MAC and the computed MAC.
+On their matching, Bob accepts the message and assures that the message is
+not tampered and it was actually sent by Alice.
+4. If the computed MAC does not match to the received MAC, Bob can ensure
+that either it was not sent by Alice or the message has been tampered.
+8.2.3.1 MAC Algorithm
+Formally, a MAC algorithm can be defined by the three-tuple (KeyGen, TagGen,
+Verify) where:
+1. k ← KeyGen(1n): On input security parameter n, this outputs key k.
+2. t ← TagGen(k, m): On input shared key k and the message m, this outputs a
+tag t.
+3. b ← Verify(k, m,t): On input shared key k, message m and tag t, this outputs a
+bit b, which is 1 if tag is valid, 0 otherwise.
+For consistency, it should hold
+Veri f yk(m, TagGen(k, m)) = 1.
+Remark 8.2 MAC does not bring privacy or confidentiality to the communication.
+The confidentiality is a different goal of cryptography and can be achieved by encryption. Hence, the message is usually sent as a cleartext in MAC without taking its
+trap into account during the communication. In practical uses, the encryption is also
+combined with MAC to attain the required security.
+8.2.3.2 Security of MAC
+Below we discuss the security setup of MAC.
+First, in the security model, the adversary A has given access to the following
+oracles:
+KeyGen: On input of security parameter n, this outputs a random key k.
+TagGen: On input of security parameter n, key k and a chosen message m this
+outputs a tag t on messgae m.
+page Hash Function  149
+The adversary is allowed to place a polynomial number of queries for the above
+oracles say q k for key queries and qt for the tag queries on its chosen messages. It is
+also emphasized that the messages for the TagGen oracle can be chosen adaptively.
+Output: Let, after all the queries, the adversary A outputs a pair of (message, tag)
+as (m′,t′).
+Break: Then the adversary is successful in forging the MAC if,
+1. Veri f yk(m′, TagGen(k, m′)) = 1 where TagGen(k, m′) = t′.
+2. The adversary has never submitted m′ in the TagGen oracle in the above
+phase.
+Remark 8.3 Here, the first property ensures the validity of the tag (MAC value)
+of the new unqueried message m′, and the second ensures that no original or previously generated valid (m,t) pair has been repeated by the adversary. Essentially, the
+compulsion of the second property is to save the MAC against the replay attack. A
+replay attack takes place when the previously received (message, tag) pair is repeated
+with one of the legitimate users. This implies that a replay attack is possible in MAC
+algorithm. The possible techniques to get rid of this attack include time stamping and
+sequence numbers.
+However, we concentrate on the security model described above and define advantage of the adversary A in the above game by the following:
+AdvCMA
+A,n = Pr[Veri f y k(m′, TagGen(k, m′) = 1]
+where n is security parameter and the advantage is computed against adaptive
+chosen-message attack (CMA).
+More formally:
+Theorem 8.1
+A MAC algorithm is said to be existentially unforgeable against adaptive chosenmessage attack if
+AdvCMA
+A,n ≤ f (n)
+where f (n) is negligible function of input security parameter n.
+There are four types of MACs: unconditionally secure, hash function-based,
+stream cipher-based, and block cipher-based. Out of these MACs the hash-based
+MAC or simply HMAC, which can be viewed as a hash function tailored with the
+MAC algorithm, is a highly recommended MAC to use.
+page 150  Introduction to Cryptography
+8.2.3.3 HMAC
+In the previous section, we have discussed that a MAC algorithm is existentially
+unforgeable against adaptive chosen-message attack. But it does not guarantee that
+the MAC value cannot reveal the content of the message to the adversary. When the
+message includes some sensitive or private information, then a plain MAC can cause
+insecurity.
+For the purpose of adequate security various cryptographic tools have been appended with MAC. As mentioned in the above note, there are specific cryptographic
+constructions of MAC. The Hash-based Message Authentication Code or HMAC is
+one of those for such security.
+Another advantage of HMAC is that it is a pseudorandom function (PRF) [12,
+13]. Hence, when the output is random, guessing an output based on the input or
+vice versa is infeasible for the adversary in general. Additionally, the HMAC does
+not require a random initialization vector (IV) for security as in MAC, hence, for a
+specific (bitlength) output, a deterministic input can be used.
+So, HMAC is basically a MAC algorithm using the functionality of hash function.
+Hence, this ensures both integrity of the message and authentication of the source.
+HMAC is nowadays commonly used for authentication in API calls.
+Unlike MAC, in HMAC the user computes message digest using any standard
+hash function, prior to computing the MAC value of the message. Then, further, the
+user computes the MAC value of the message digest using an other key k′ generated
+by the original key k.
+HMAC(k, m) = H(k′, H(k′, m))
+where H is the hash function.
+8.2.3.4 HMAC Algorithm
+Formally, an HMAC algorithm can be defined by the three-tuple (KeyGen, TagGen,
+Verify) where:
+1. (k, k′) ← KeyGen(1n): On input security parameter n, this outputs keys k and
+k′.
+2. t ← TagGen(k, k′, m): On input shared keys k, k′ and the message m, this outputs a tag t := hk((k′ ⊕ opad)‖hk((k ⊕ ipad)‖m)).
+3. b ← Verify(k, k′, m,t): On input shared key k, k′, message m and tag t, this
+outputs a bit b, which is 1 if tag is valid, 0 otherwise.
+For consistency, it should hold
+Veri f yk,k′ (m, TagGen(k, k′, m)) = 1.
+page Hash Function  151
+opad and ipad are two constants with length of the input block size of function h,
+where opad is formed by repeating the byte “0x5C” and ipad by repeating the byte
+“0x36” as many times as required.
+The input block is with reference to the Merkle-Damg ̊ard Transformation [91].
+Various hash functions like MD5, SHA-1, SHA-256 and others can be used to construct HMAC. The resulting MAC algorithm is referred to as HMAC-MD5, HMACSHA-1, HMAC-SHA-256 accordingly.
+8.2.3.5 Limitations of MAC
+As in the MAC setup, a common key is required to be shared prior to the communication. This key establishment itself is the bottleneck of MAC. Also, if the symmetric key is established then it ensures that MAC cannot provide the non-repudiation
+property, as both, the sender and the recipient uses the same key, hence any data actually sent by the sender, can be claimed to be generated by the receiver using the
+common key.
+```
+
+Relavent Content:
+  - Section 8.2.4: Digital Signature (pp.151 – pp.152)
+
+```
+8.2.4 Digital Signature
+Above, we had discussed the objective and mechanism of MAC. In general, it provides integrity and authentication. But we also find some limitations of MAC mainly
+due to the symmetric key used in it.
+In Chapter 10, we will discuss that digital signature is an asymmetric-key cryptographic primitive which provides message integrity and source authentication.
+Hence, the functionality of MAC can be achieved through digital signature also.
+However, a digital signature does not replace a MAC. The central line of the discussion is importance of hash function in providing integrity and authentication in
+cryptography by either of the means. In the above section, we investigated the role
+of hash function in MAC, here, we discuss its role in digital signature.
+As the messages may be of the variable lengths and there are certain rules and
+limitations for input of a message to a digital signature algorithm, in practice, always the digest of message (hashed message) is signed instead of the message itself.
+Since, the hash function is computable, anyone can compute the digest from the received message and can compare with the signed digest after verifying (decrypting)
+it. The integrity of the message and authentication of source are verified when the
+two message digests are same. Any tampering yields difference in the two message
+digests.
+In the above section while discussing the birthday attack, we had observed that
+a hash function can achieve at least the 80-bit security with a 160-bit output, hence,
+signing a 160-bit (small) document is good idea to save computation and resource
+overheads.
+```
+
+- Chapter 9: Public Key Cryptosystem
+
+Relavent Content:
+  - Section 9.3: RSA Cryptosystem (pp.173 – pp.175)
+
+```
+Public Key Cryptosystem  173
+ment regarding the relation between these two problems; they suggest that these two
+problems are equivalent.
+9.3 RSA Cryptosystem
+In 1978, Rivest, Shamir, and Adleman introduced the first practical and the most
+popular public-key cryptosystem, the so-called RSA cryptosystem [142]. This system is based on the difficulty of factoring large composite numbers. It can briefly be
+described as follows.
+Key Generation: Bob carefully selects two large primes p and q, computes n =
+pq and φ (n) = (p − 1)(q − 1), chooses an encryption key e < φ (n) such
+that gcd(e, φ (n)) = 1, and computes the decryption key d such that ed = 1
+(mod φ (n)). The public key of Bob is the pair (n, e) and his private/secret key
+is d. The plaintext space is Zn.
+Encryption: To encrypt the message m ∈ Z?
+n , Alice computes c = me (mod n) using the public key of Bob and sends the ciphertext c to Bob.
+Decryption: After receiving the ciphertext c, Bob gets the plaintext by computing
+m = cd (mod n).
+Correctness of the RSA Cryptosystem:
+Since ed = 1 (mod φ (n)), we have ed = k × φ (n) + 1 for some integer k, and hence,
+cd = med (mod n) = m1+kφ (n) (mod n) = m (by Euler’s theorem). The equation
+ed = 1 (mod φ (n)) is called RSA equation.
+Remark 9.5 In general, we take the plaintext and ciphertext space of RSA cryptosystem as Zn, but the plaintext m must be an element of Z?
+n , otherwise gcd(m, n)
+will give a factor of RSA modulus n.
+Let us do an example.
+Example 119 Bob chooses two primes p = 23 and q = 31, sets n = pq = 713 and
+computes φ (n) = (p − 1)(q − 1) = 22 × 30 = 660. Bob chooses an encryption key e =
+19 which satisfies gcd(e, φ (n)) = 1. Next, he computes the private key d = 139 such
+that ed = 1 (mod φ (n)) using Extended Euclidean Algorithm. The public key of Bob
+= (713, 19) and the secret key is 139. The plaintext space and the ciphertext space are
+P = C = {0, 1, 2, 3 . . . , 712} and the key space is K = (e : e < 660& gcd(e, 660) = 1).
+Suppose, Alice wants to send a message m = 15 to Bob.
+Encryption: Using Bob’s public key 19, Alice computes the ciphertext
+525 = 1519 (mod 713).
+and sends the ciphertext 525 to Bob.
+page 174  Introduction to Cryptography
+Decryption: After receiving the ciphertext 525, using the private key 139, Bob
+computes the plaintext
+15 = 525139 (mod 713).
+Example 120 Bob chooses two prime numbers p = 257 and q = 337 and computes the RSA modulus n = 257 × 337 = 86609 and φ (n) = 256 × 336 = 86016.
+Bob chooses a public key e = 17 and computes the secret key d = 65777, such that
+ed = 1 (mod φ (n)). The public key for Bob is (86609, 17) and the private key is
+65777.
+Suppose, Alice wants to send message “HE” to Bob. The numerical representation of “HE” is “0705” (using 00-26 encoding technique). Thus, the message is
+m = 0705 (As per the modulus size, we can encrypt maximum two characters at a
+time.)
+Encryption: Alice computes the ciphertext c = 70517 (mod 86609) = 46293.
+She sends the ciphertext 46293 to Bob.
+Decryption: Using the private key 65777, Bob computes the message m =
+4629365777 (mod 86609) = 705. Thus, the plaintext is 0705 = “HE′′.
+9.3.1 RSA as a Block Cipher
+The original message M may be of any arbitrary length. To encrypt the original
+message using RSA, we first divide the original message into fixed sized blocks
+M = m1m2m3 . . . mk such that mi < n, for all i = 1, 2, 3 . . . , k. Then, we use any block
+cipher technique to encrypt the message block-wise.
+Let the RSA modulus be n. Suppose, the plaintext and ciphertext contain N alphanumeric-symbol characters. We use the alphabet Σ = ZN = {0, 1, 2, 3, . . . N − 1} to
+represent the plaintext/ciphertext characters. For example, if the plaintext and ciphertext only contains {a, b, c, d, . . . , z, 0, 1, 2, 3, . . . , 9, ?, space, &}, then N = 39 and
+hence Σ = Z39.
+In this case, we can define RSA cryptosystem as a block cipher with block length
+k, where k = blogN nc.
+Any plaintext word m1m2m3 . . . mk ∈ Σk of block length k corresponds to an integer
+m = Σk
+i=1miNk−i
+According to the choice of k, we have
+0 ≤ m = Σk
+i=1miNk−i ≤ (N − 1)Σk
+i=1Nk−i = Nk − 1 < n
+Thus, we can identify each block m1m2 . . . mk in Σk into an integer m < n. The
+block is encrypted by computing c = me (mod n). Then, the ciphertext integer c is
+written in base N as follows:
+c = Σk
+i=0ciNk−i.
+Thus, c0c1c2 . . . ck is the ciphertext block corresponding to the plaintext block
+m1m2 . . . mk. The N-adic expansion of c may have at most k + 1c′
+i s. Thus, RSA maps
+page Public Key Cryptosystem  175
+blocks of length k to a block of length k + 1. This is not a block cipher in the sense of
+the definition of block cipher as the plaintext and the ciphertext blocks should be of
+equal length. This block version can be used to slightly modify the version of ECB
+mode and CBC mode. In any PKC (for example, RSA), it is impossible to use CFB
+mode or OFB mode due to the same encryption and decryption key in this mode of
+operation.
+Let us take an example to understand the concept.
+Example 121 Consider p = 23, q = 31, n = 713, e = 19 and d = 139 as given in the
+Example 119. Let Σ = {0, a, b, c, d} with numerical identification
+( 0 a b c d
+0 1 2 3 4
+)
+.
+We obtain k = blog5713c = 4, which is the length of the plaintext blocks. Let a plaintext be abc0 that corresponds to the block 1230, which corresponds to the integer,
+m = 1 × 53 + 2 × 52 + 3 × 51 + 0 × 50 = 190,
+this is encrypted as
+c = 19019 (mod 713) = 225.
+We express c = 225 in base 5, and obtain
+c = 0 × 54 + 1 × 53 + 4 × 52 + 0 × 51 + 0 × 50.
+Thus, the ciphertext block is 0ad00. If c > 54, then definitely the first left alphabet of
+the ciphertext will be non-zero. Thus, for a given plaintext “abc0” block of length 4,
+we get a ciphertext “0abd0” block of length 5.
+9.3.2 RSA Assumption and RSA Problem
+The security of RSA cryptosystem is based on RSA assumption and RSA problem
+as defined below.
+Definition 9.7 RSA Problem: The RSA problem is to compute m, for a given
+c = me (mod n), where n = pq, product of two large primes and e is a positive
+integer s.t. e < φ (n)& gcd(e, φ (n)) = 1.
+Definition 9.8 RSA Assumption: If there exists no probabilistic polynomial time
+(PPT) algorithm A to solve RSA-problem with some non-negligible success probability ε, then we that RSA-Assumption holds. That is, no PPT algorithm A exists
+such that Prob[m ← A(n, e, me (mod n)] < ε for some non-negligible quantity ε > 0. 
+```
+
+- Chapter 10: Digital Signature
+
+Relavent Content:
+  - Section 10.3: Digital Signature in Practice (pp.209 – pp.220)
+
+```
+Digital Signature  209
+ Adaptive chosen-ID attack: An adversary is given access to the signing oracle
+for any identity chosen adaptively.
+In both the cases, it is understood that the identities submitted to the signing
+oracle are (ofcourse) other than the target identity on which the adversary wants to
+forge the signature.
+The above definitions imply that a secure signature should be robust against the
+adaptive chosen-message (and adaptive chosen-ID) attack.
+10.3 Digital Signature in Practice
+Today, digital signature is one of the most useful primitives used for authentication.
+The first international standard for digital signature (ISO/IEC 9796) was adopted in
+1991. This was the RSA signature (signature based on the RSA parameters). Later,
+in 1993, the Digital Signature Algorithm (DSA) was adopted as the Digital Signature Standard (DSS) by the National Institute of Standard and Technology (NIST)
+(U.S. Government), which is a variant of the basic ElGamal signature. In the recent
+literature, the elliptic curve variant of the DSA (known as the elliptic curve digital
+signature algorithm (ECDSA)) has been studied extensively. Below, we briefly discuss these signature schemes. In the below discussions, we assume that Alice is the
+signer who sends signed messages to the verifier Bob.
+10.3.1 RSA Signature
+The RSA signature scheme is based on the parameters of the RSA cryptosystem.
+Like the RSA cryptosystem, security of the RSA signature scheme is based on the
+difficulty of solving integer factoring problem. Below we describe the RSA signature
+scheme.
+ Setup: Alice selects two random large primes p and q and computes N = pq.
+Alice also selects a hash function h : {0, 1}? → Z?
+N .
+ KeyGen: Alice selects an integer v ∈ Z?
+N such that v < φ (N) and
+gcd(v, φ (N)) = 1 (where φ (N) is Euler’s totient function). She also computes integer s ∈ Z?
+N such that sv ≡ 1 ( mod φ (N)). Finally, Alice publishes
+her public key or verification key as (v, N). She keeps her private key or signing key s secret with herself.
+ Signature: To sign a message m, (essentially m ∈ Z?
+N , if hash function is not
+used), Alice computes:
+ h = H(m)
+ σ = hs(mod N).
+Alice sends the signature σ along with the message m to Bob.
+page 210  Introduction to Cryptography
+ Verification: To verify the signature, Bob computes:
+ σ v(mod N) = h1.
+ H(m) = h2
+and accepts the signature σ if and only if h1 = h2.
+Remark 10.1 Z?
+N is set of all the integers less than N and relatively prime to N.
+Remark 10.2 As discussed in chapter 8, in practice, the user always signs the
+message digest (i.e. hash image h(m) of the message) and not the original message,
+otherwise some basic attacks are possible.
+Example 134 See the following example:
+KeyGen: Alice selects p = 7, q = 11, v = 17, obtains N = 77 and s = 53 (using the
+Extended Euclidian algorithm). Hence, public key of Alice is (77, 17) and private key
+is 53. To sign a message m ∈ Z?
+N with h(m) = 13 (say), Alice does the following:
+Signature: She computes σ = 1353 = 41 (mod 77). Alice sends the signature 41 along
+with the message to Bob.
+Verification: Receiving the signature and message pair (41, m), Bob computes 4117 =
+13(mod 77) and validates the signature if h(m) = 13.
+10.3.1.1 Security of RSA Signature
+The security parameters of RSA setup have already been discussed in Chapter 9.
+The same parameters are applicable for the RSA signature as well. It is also emphasized that for practical purposes we need to pay additional attention to security. One
+precaution is that RSA should be used with a secure randomized padding scheme.
+The theoretical RSA discussed in the textbook is often referred as textbook RSA to
+distinguish with the practical RSA.
+Why to use hash function in RSA signature? The straight forward attack on RSA
+is to compute the private key s, which can be done by solving the factoring problem.
+To avoid the feasibility of such attacks, one simple idea is to choose both p and q
+large integers of equal size (bitlength). For 1024 bit public key N (as considered to
+be a secure parameter), p and q are usually considered to be 512 bit in size.
+But this is not the only way to forge the RSA signature. There may be other
+possibilities to forge RSA signature when the signer signs a message without using
+hash function (i.e. signature is σ = ms(mod N)). Below, we discuss a few possibilities
+of attacks on RSA signature without hash function:
+1. No message attack/Existential forgery: Attacker selects a random σ ∈
+(0, 1, 2, .., N − 1) and claims that σ is Alice’s signature.
+page Digital Signature  211
+Bob computes m = σ v (mod N) and believes that Alice would have signed the
+message m if it’s meaningful.
+2. Known message attack: If the attacker has two message signature pairs
+(m1, σ1) and (m2, σ2), then he can create signature on the third message
+m3 = m1.m2, s.t. ms
+3 = (ms
+1 mod N)(ms
+2 mod N).
+3. Chosen message attack:
+(a) Suppose, attacker wants to forge a signature on a message m. For this,
+he selects m1 different than m and with gcd(m1, N) = 1, then he computes m2 = m × m−1
+1 ( mod N) and obtains signature σ1 and σ2 on
+messages m1 and m2. Further he gets signature σ on message m as
+σ = σ1 × σ2 (mod N) = ms
+1.ms
+2 = (m1.m2)s( mod N).
+(b) Alternatively, to forge a signature on message m, the attacker asks Alice
+to sign a message m′ = rv × m, where r is a randomly selected integer.
+Alice’s signature on m′ is σ ′ = m′s = rms( mod N). Finally, the attacker
+sets σ = σ ′
+r ( mod N) = ms( mod N) which is a valid signature.
+Remark 10.3 RSA signature without hash function is not secure against known
+message attack and chosen message attack.
+Remark 10.4 To avoid the above forgeries, especially the existential forgery and
+forgery by known message attack, the message padding with some redundancy is
+used during signature. When verifier verifies the signature and recovers the plaintext
+out of the signature, he analyzes the output with the inherent redundancy and accepts
+only if it consists of the redundant information.
+10.3.1.2 Performance
+The RSA signing process is an exponentiation with the private key and the verification process is an exponentiation with the public key. Hence, for efficient verification
+a small number can be chosen for the public key.
+10.3.2 ElGamal Signature
+The ElGamal signature scheme is based on the parameters of the ElGamal cryptosystem. Like the ElGamal cryptosystem, security of the ElGamal signature scheme
+is based on the computation of discrete logarithm over the finite field.
+page 212  Introduction to Cryptography
+ Setup: Alice randomly selects a sufficiently large prime p and a primitive root g(mod p) of Z?
+p. Alice also selects a hash function h : {0, 1}? →
+{1, 2, 3...p − 1}.
+ KeyGen: Alice further selects a random value a ∈ {2, .., p−2} and computes:
+A = ga(mod p)
+The public key of Alice is (p, g, A) and private key is a.
+ Signature: To sign a message m, Alice randomly selects k ∈ {2, .., p − 2} and
+co-prime to (p − 1).
+She further computes
+ r = gk (mod p),
+ s = k−1(h(m) − ar)(mod (p − 1))
+where k−1 is inverse of k (mod (p − 1)).
+Finally, Alice outputs signature σ = (r, s) on the message m.
+ Verification: Receiving the (message, signature) pair (m, σ ), Bob first checks
+whether
+1 ≤ r ≤ (p − 1).
+If the above condition is not satisfied, he rejects the signature. Otherwise, he
+checks the following
+Arrs ≡ gh(m)(mod p)
+if the above relation holds, he accepts the signature, otherwise rejects.
+it follows as:
+Arrs ≡ gargkk−1(h(m)−ar) ≡ gh(m)(mod p).
+Example 135 Consider an example.
+ KeyGen: Alice selects p = 547, g = 9, a = 23 and computes A = ga =
+923 (mod 547) = 81. Her public key is (p = 547, g = 9, A = 81) and private
+key is a = 23.
+ Signature: Suppose, Alice wants to sign message m with h(m) = 100 (say).
+For this she does the following:
+1. First she selects k = 125, note that (125, 546) = 1, hence co-prime to
+p − 1.
+page Digital Signature  213
+2. Further Alice obtains r = gk = 9125 (mod 547) = 304. Also, she computes the inverse of k(mod p − 1 = 546) as k−1 = 83.
+3. Further, Alice computes s = k−1(h(m)−ar) (mod p−1) = 83×(100−
+23 × 304) (mod 546) = 172.
+4. Finally, Alice outputs the signature as σ = (r, s) = (304, 172).
+ Verification: To verify the signature (304, 172), Bob proceeds as follows.
+1. Bob computes Arrs (mod p) = 81304 × 304172 (mod 547) = 81.
+2. He also computes gh(m) (mod p) = 9100 (mod 547) = 81.
+3. So, the signature is valid, as Arrs ≡ gh(m) (mod p).
+Remark 10.5 The signer must be careful to choose a different k uniformly at
+random for each signature and to be certain that k, or even partial information about
+k, is not leaked. Otherwise, an attacker may be able to deduce the secret key x with
+reduced difficulty which is perhaps enough to allow a practical attack. In particular,
+if two messages are sent using the same value of k and the same key, then an attacker
+can compute x directly.
+10.3.2.1 Security of ElGamal Signature
+1. Choice of p.
+In such signatures, the prime number p is usually selected such that computation of discrete logarithm in Z?
+p is hard.
+2. Choice of k.
+For every new signature, a new exponent k must be chosen. This is guaranteed
+if k is chosen randomly. A pseudorandom generator (PRNG) perfectly works
+for it. Let’s find an answer for the question that why a new k is advised to be
+selected every time:
+Suppose, signatures s1 and s2 on m1 and m2 are generated using the same k.
+Then s1 − s2 = k−1(h(m1) − h(m2)) mod (p − 1) and hence, k can be determined if h(m1) − h(m2) is invertible modulo (p − 1).
+Now, once k is known then by the relation.
+s1 = k−1(h(m1) − ar) mod (p − 1)
+the private key of Alice can be determined as:
+a ≡ r−1(h(m1) − ks1)mod (p − 1).
+page 214  Introduction to Cryptography
+3. Why 1 ≤ r ≤ (p − 1) ?
+If not, then it is possible to generate new signature from the old signature.
+Let (r, s) be the signature on message m. Now, to sign a different message m′,
+the attacker computes
+u = h(m′)h(m)−1 mod (p − 1)
+Attacker also computes
+s′ = su mod(p − 1)
+and using CRT computes r′ satisfying
+r′ ≡ ru mod(p − 1) , r′ ≡ r mod p.
+The signature on message m′ is (r′, s′). Correctness of the signature can be
+verified as below.
+Ar′
+(r′)s′
+≡ Arursu ≡ gu(ar+ks) ≡ gh(m′) mod p.
+It can be easily verified that r′ > p − 1.
+4. Why is hash function important in ElGamal signature?
+If no hash function is used, then existential forgery is possible.
+The verification congruence is
+Arrs ≡ gm mod p.
+Attacker selects two integers u, v with gcd(v, p − 1) = 1. Then he sets
+r = guAv (mod p), s = −rv−1 mod (p − 1), m = su mod (p − 1)
+with the above values verification congruence holds:
+Arrs ≡ ArgsuAsv ≡ ArgsuA−r ≡ gm (mod p)
+Remark 10.6 This procedure also works if a collision resistance hash function
+is used. But since the hash function is one-way, it is likely to be impossible for the
+attacker to find a message m such that the signature generated is the signature of m.
+Security Assumption of ElGamal Signature: Security of ElGamal signature is
+based on the hardness of the discrete logarithm problem, which is discussed in Chapter 9.
+page Digital Signature  215
+10.3.2.2 RSA vs ElGamal Signature
+ Signature Generation: In RSA, we need to compute one exponent to the
+power s mod N. In ElGamal signature, the computations of r = gk mod p
+and k−1 mod p do not depend on the message, hence, can be pre-computed.
+Thus, the actual signature generation cost is only two modular multiplications, which is faster than modular exponentiation in RSA.
+ Signature Verification: ElGamal scheme requires three modular exponentiations which is considerably more expensive than RSA signature verification.
+ Signature Size: For modulus p of size 1024-bits, size of ElGamal signature
+is 2048 bits, whereas size of RSA siganture is 1024 bits. This is called message expansion. Thus, the size of ElGamal signature is double than the RSA
+signature.
+10.3.3 Digital Signature Algorithm (DSA)
+ElGamal signature was proposed in 1985. Later, in 1991 the National Institute of
+Standards and Technology (NIST) proposed DSA, which can be observed as a variant of ElGamal signature. To use as Digital Signature Standard (DSS), they considered it an official Federal Information Processing Standard- FIPS 186 in 1993.
+ Setup: Same as ElGamal signature.
+ KeyGen: Same as ElGamal signature. Here, an additional prime q is also
+chosen which is a prime factor of p − 1. Further, to compute private key, the
+signer chooses a < q, and computes A = ga(mod p). The public key of Alice
+is (p, q, g, A) and private key is a.
+ Signature: To sign a message m, signer generates random signing key k,
+k < q and computes:
+1. r ≡ (gk(mod p))(mod q)
+2. s = k−1(h(m) + a × r)(mod q)
+The signature on message m is σ = (r, s).
+ Verification: Receiving the signature σ = (r, s) along with the message m, the
+verifier first verify that 1 ≤ r ≤ q − 1 and 1 ≤ s ≤ q − 1, and then computes:
+1. x = s−1(mod q)
+2. y = (h(m) × x)(mod q)
+3. z = r × x(mod q)
+page 216  Introduction to Cryptography
+4. v = (gy × Az(mod p))(mod q)
+If v = r then the signature is verified.
+Example 136 Consider an example
+ KeyGen: Alice chooses q = 101, p = 78q + 1 = 7879, g = 170, and a = 75,
+then she computes A = gamod 7879 = 4567. Hence, Alice’s public key is
+(p = 7879, q = 101, g = 170, A = 4567).
+ Signature: To sign a message m, for which h(m) = 22 (say), Alice proceeds
+as follows.
+1. Alice chooses a random value k = 50 and computes k−1mod q =
+50−1mod 101 = 99.
+2. Then she computes
+r = (gkmod p)mod q = (17050mod 7879)mod 101 = 94
+and
+s = k−1(h(m) + a × r)mod q = 99 × (22 + 75 × 94)mod 101 = 97
+3. The signature on the message digest 22 is σ = (r, s) = (94, 97).
+ Verification: To verify the signature σ = (r, s) = (94, 97), Bob computes
+1. x = s−1(mod q) = 97−1mod 101 = 25, y = (h(m) × x)(mod q) = 22 ×
+25mod 101 = 45, and z = r × x(mod q) = 94 × 25mod 101 = 27.
+2. v = (gy ×Az(mod p))(mod q) = (17045 ×456727mod 7879)mod 101 =
+2518mod 101 = 94 = r i.e v = r, hence, the signature is valid.
+Remark 10.7 In 1991, the ElGamal signature was modified as Digital Signature
+Algorithm (DSA).
+Remark 10.8 The DSA significantly reduces the signature size by working in a
+subgroup of F?
+P of a prime order q. This makes it a good choice for practical implementations.
+Remark 10.9 The underlying idea is that using index calculus to solve the DLP in
+a subgroup of F?
+P is no easier than solving it in F?
+P by the same method.
+Remark 10.10 The DSA was officially published as Digital Signature Standard
+(DSS) in 1993.
+page Digital Signature  217
+10.3.3.1 Security of DSA
+As DSA is a variant of ElGamal signature, hence all the security concerns of ElGamal signature are recommended for DSA also. In particular, to avoid the existential
+forgery, the use of cryptographic hash function (SHA-1) is strictly recommended.
+Similarily, the value k should be updated every time for each new signature to avoid
+the potential key guess like ElGamal. Also, like the ElGamal signature, the private
+key recovery of the signer in DSA directly corresponds to the solution of discrete log
+problem (DLP) in the subgroup of Z?
+p. But the fact that solution of DLP in a subgroup
+of Z?
+p is no easier than its solution in the group Z?
+p, the security of DSA resembles
+with the security of Elgamal signature.
+10.3.3.2 ElGamal vs DSA
+The DSA explicitly uses hash function SHA-1 which outputs 160-bit number. The
+computations in DSA may look complex than that of ElGamal signature as in the
+signature phase of ElGamal there are more pre-computed values than DSA which
+make it efficient for repeated signature generation. But more importantly, DSA is
+efficient in verification than ElGamal. This is crucial because verification can be repeated many times for a signature. On the top of all computations, the signature size
+of DSA is six times smaller than ElGamal snd hence is six times faster. It is mainly
+because ElGamal exponents are calculated modulo the prime number p which is at
+least 768-bit number as per the DLP parameter, whereas DSA exponent depends on
+the SHA-1 i.e. 160-bit number. It is important to note that National Security Agency
+(NSA) America and other organisations prefer DSA over the ElGamal. But as the
+DSA theory has been built up over the building blocks of ElGamal, ElGamal signature has its own classical importance.
+10.3.4 Elliptic Curve Digital Signature Algorithm (ECDSA)
+We recall that the idea of elliptic curve cryptosystem introduced in mid 80’s was formalized by replacing subgroup of Z?
+p by the group of points on elliptic curve. Security
+of the systems based on elliptic curve corresponds to the solution of the elliptic curve
+discrete logarithm problem (ECDLP), defined below. As the ECDLP appears to be
+harder than DLP (no sub-exponential algorithms are available like index calculus),
+the smaller parameter serves equal security as achieved by DLP with large parameter. The ECDSA is the elliptic curve analogue of the DSA. It was accepted as an ISO
+(International Standards Organization) standard ISO 14888-3 in 1998. In 1999, it
+was considered as an ANSI (American National Standards Institute) standard IANSI
+X9.62. Further, it was accepted as an IEEE (Institute of Electrical and Electronics
+Engineers) standard IEEE 1363-2000, and a FIPS standard FIPS 186-2 in the year
+2000.
+Before going to the signature scheme, let us recall the elliptic curve group. The
+details of elliptic curve group has been already discussed in Chapter 9.
+page 218  Introduction to Cryptography
+Definition 10.1 Elliptic curve group: Let p be a prime number and Fp denotes
+the field of integers modulo p. An elliptic curve E over Fp is defined by an equation
+of the form y2 = x3 + ax + b where a, b ∈ Fp satisfying 4a3 + 27b2 6 = 0 (mod p). A
+pair (x, y), where x, y ∈ Fp, is a point on the curve E if (x, y) satisfy the equation.
+The set of all points on E, denoted by E(Fp) form a group under the addition
+modulo p and is known as elliptic curve group.
+ Setup: Same as ElGamal signature.
+ KeyGen: Alice chooses a finite field Fp, an elliptic curve E(Fp) and a point
+G ∈ E(Fp) of a large prime order q.
+She further selects a secret number 1 < s < (q − 1)
+and computes V = sG ∈ E(Fp)
+the tuple (p, q, E(Fp), G) is public value of the algorithm. Alice’s public key
+is V and private key is s.
+ Signature: To sign a message m, Alice selects a random integer e ∈ {2, .., q −
+1}
+computes eG ∈ E(Fp) and
+s1 = eG (mod q), h = h(m) and s2 = (h + su)e−1 (mod q)
+where s1 = (u, v)
+The signature on message digest h is the pair (s1, s2)
+ Verification: To verify the signature (s1, s2), Bob computes
+v1 = hs−1
+2 (mod q)
+v2 = us−1
+2 (mod q) and
+v1G + v2V ,
+finally verify whether
+v1G + v2V (mod q) = s1
+Correctness of the verification is as below
+v1G + v2V = hs−1
+2 G + us−1
+2 sG
+= s−1
+2 G(h + su)
+= s−1
+2 Ges2
+= eG
+= s1
+To get a private key s from the relation V = sG, while having V, G ∈ E(Fp) is
+equivalent to solving the ECDLP:
+page Digital Signature  219
+Definition 10.2 Elliptic curve discrete logarithm problem (ECDLP): Let E be
+an elliptic curve defined over a finite field Fp. Let P ∈ E(Fp) be a point of order q,
+then for given p, P, q, an equation of elliptic curve E and Q ∈ E(Fp), to determine an
+integer n ∈ Z?
+q such that Q = nP holds, is called ECDLP. nP means n times addition
+of P in elliptic curve.
+Remark 10.11 Till now, no efficient algorithm is known to solve ECDLP.
+Example 137 Consider an example of ECDSA.
+ KeyGen: Consider an elliptic curve y2 = x3 + x + 6 defined over F11, p =
+11. Alice chooses G = (2, 7) ∈ E(F11) of order q = 13, and the secret key
+s = 7, she further computes the verification key V = sG = (7, 2). The tuple
+(11, 13, E(F11), (2, 7)) is public value of the algorithm. Alice’s public key is
+V = (7, 2) and private key is s = 7.
+ Signature: Suppose Alice wants to sign a message m, for which h = h(m) = 4
+(say).
+1. Alice selects e = 3, and computes s1 = eG = 3 × (2, 7) = (8, 3), and
+2. s2 = (h + su)e−1 (mod q) = (4 + 7 × 8) × 3−1 (mod 13) = 7.
+3. The signature on message m (with h(m) = 4) is (s1, s2) = {(8, 3), 7}.
+ Verification: To verify signature (s1, s2), Bob computes
+1. v1 = hs−1
+2 = 4 × 7−1 = 4 × 2 = 8 and v2 = us−1
+2 = 8 × 2 = 3.
+2. The signature is valid as v1G + v2V = 8 × (2, 7) + 3 × (7, 2) = (8, 3) =
+s1.
+10.3.4.1 Security of ECDSA
+We have discussed security notions of digital signature in the view of total break,
+existential forgeability etc. In the above section, we have discussed that obtaining
+private key of signer in ECDSA directly corresponds to solution of the well-known
+ECDLP which is proved to be hard and no polynomial algorithm is known for the
+solution of ECDLP. Hence, in one sense, ECDSA is believed to be secure till ECDLP
+is a hard problem. Alternatively, as the usual security concern of a digital signature
+is to be existentially unforgeable against chosen message attack, to the best of our
+knowledge, there is no proof of security for such an attack over ECDSA but a slight
+variant of DSA is proven secure from such an attack [132], hence, the corresponding
+variant of ECDSA is also secure. The attacks on ECDSA can be studied in following
+categories:
+1. Attacks on ECDLP using following algorithms: Pohlig-Hellman algorithm,
+Baby-step giant-step algorithm, Pollard’s Rho algorithm, Xendi calculus attack. Attacks by sieving (Number Field Sieve, Function Field Sieve) etc.
+page 220  Introduction to Cryptography
+2. Attacks on corresponding hash function.
+3. Hardware attacks (including side-channel attack).
+10.3.4.2 Why ECDSA over other Signatures?
+1. The most important feature of the ECDSA is that it offers the same level of security as DSA (and RSA signature) with comparatively very smaller bit-sized
+keys. For example, where the DSA requires at least 1024-bit key to achieve
+80-bit security, the ECDSA requires only 160-bit key. The ECDSA can be
+upto 15 times faster than RSA depending on the platform of implementation. Hence, computations can be executed faster, thus ECDSA becomes ideal
+for security implementation with low processing power, small storage space,
+and shorter bandwidth channels. This makes ECDSA a good choice for constrained devices such as pagers, cellular phones smart cards etc.
+2. Another importance of ECDSA is that its security relies on the solution
+of ECDLP. The unavailability of efficient algorithm for solution of ECDLP
+makes ECDSA a good choice for a robust signature algorithm.
+10.3.4.3 Application of ECDSA
+Very recently, the key exchange for end-to-end encryption of the messages of Whatsapp (a social messaging application on mobile phone) was achieved using ECDSA.
+Bitcoin is a cryptocurrency which is replacing physical currency exchange. Security of bitcoin depends on ECDSA. Bitcoin address is a cryptographic hash of an
+ECDSA public key. The ownership of the account is authenticated by verification of
+ECDSA generated by the account holder. In Apple’s recent white paper on iOS security, ECDSA is used for Apple ecosystem. Messages through iMessage are signed
+with ECDSA also iCloud keychain syncing relies on ECDSA.
+10.3.4.4 Issues with ECDSA
+One of the main disadvantages of ECDSA is that it increases the signature size significantly than RSA signature. Hence, proves to be less efficient than RSA on the
+practical platform. Furthermore, the ECDSA algorithm relies on the elliptic curve
+group where only addition is defined. Therefore, it appears less flexible for different
+computations than RSA. Due to the above reasons, it is very difficult to efficiently implement ECDSA for practical purpose and that is why ECDSA has not been widely
+used in real life digital securities, and we still depend on RSA signature for banking
+and other crucial websites.
+page 
+```
+
+2. Sadiqui, A. (2020). Computer Network Security, John Wiley & Sons, Incorporated. (Content pasted below.)
+
+Relavent Content:
+  - Chapter 8: Cryptography (pp.143 -pp.159)
+
+```
+8
+Cryptography
+This chapter will focus on the following topics:
+– basic concepts in cryptography;
+– different classifications in cryptography:
+- traditional cryptography,
+- modern cryptography,
+- symmetric and asymmetric encryption;
+– key management:
+- Diffie-Hellman key exchange;
+– hash functions;
+– HMAC codes;
+– asymmetric cryptography:
+- numerical signatures,
+- public key infrastructure.
+8.1. Basic concepts in cryptography
+8.1.1. Definition
+Cryptography is a computer science discipline that makes it possible to protect
+messages that are judged to be confidential. If the message is intercepted by an
+unauthorized person, it should be incomprehensible and difficult to decipher.
+Computer Network Security, First Edition. Ali Sadiqui.
+© ISTE Ltd 2020. Published by ISTE Ltd and John Wiley & Sons, Inc.page 144 Computer Network Security
+The four objectives of cryptography are:
+– authentication: verifying the identity of the source and destination before
+beginning transmission;
+– integrity: ensuring that the data transmitted has not been modified during the
+transmission;
+– confidentiality: ensuring that only authorized persons can consult the data;
+– non-repudiation: ensuring that a message transmitted between two people
+cannot be questioned by one of the two parties.
+8.1.2. Terminology
+– Plain text: denotes all data that we wish to transmit before modification. Plain
+text may include text, images, videos, audio etc.
+– Encryption: transforms plain text into incomprehensible data.
+– Encrypted text: refers to text obtained after applying the encryption algorithm
+on the plain-text, also cryptogram.
+– Decryption: refers to the recovery of plain text from encrypted text.
+– Encrypt: denotes a sequence of operations to encrypt and decrypt the data.
+– Key: refers to a parameter that allows the encryption and decryption of the
+data.
+– Cryptanalysis: refers to all the techniques and methods used to try to recover
+the plaintext from the encrypted text.
+8.2. The different classifications of cryptology
+Cryptography is an ancient technique that is used, in particular, to ensure the
+confidentiality of text messages deemed critical. With the advent of computers
+nowadays, the field of cryptography has developed enough to allow the encryption
+of any type of data, in addition to providing encryption algorithms that are difficult
+to break.
+Figure 8.1 presents the main features of the different classifications of
+cryptology.
+page Cryptography 145
+Figure 8.1. The different classifications in cryptology
+8.2.1. Traditional cryptography
+The encryption methods commonly used by this cryptography include:
+8.2.1.1. Substitution encryption
+There are two kinds of substitution encryption:
+– mono-alphabetic substitution: this consists of replacing a character by only
+one other character to avoid ambiguity during decryption. The oldest and bestknown encryption methods in this category we find:
+- the Caesar cipher: based on a simple shifting of letters;
+- the Atbash cipher: based on writing the alphabet in reverse.
+N OTE.– To make this method harder to decipher, it is possible to choose only certain
+letters to be replaced. The exact substitution method can be called an encryption
+key.
+– the polyalphabetic substitution consists of replacing one character with
+another, which is chosen dynamically, determined by the encryption key, instead of
+being chosen in a fixed manner.
+Example: let us encrypt the word “ABCABD” using the key “123” which
+indicates that the first character will be shifted by one space, the second by two and
+the third by three spaces and so on. This will give the following result: “BDFBDG”.
+page 146 Computer Network Security
+8.2.1.2. Transposition encryption
+Among other things, this method uses the rearrangement of the order of letters
+following well-defined rules.
+Example: let us encrypt the text “ISTA BAB TZIMI” using the key “7514263”,
+using transposition encryption.
+In order to do this, we create the following table:
+– the first line consists of the key values;
+– we then fill the table by filling in the letters of the message to encrypt. The last
+line may remain incomplete.
+Result:
+7 5 1 4 2 6 3
+I S T A B A B
+T I Z I M I
+The result is the concatenation of characters following the order of the columns
+from 1 to 7: TZBM BAIS IAII T.
+N OTE.– In some cases the encryption case may be defined as a series of characters.
+In this case, each character will be associated with a numerical value and the
+previous procedure will then be applied.
+8.2.2. Modern cryptography
+8.2.2.1. Block cipher
+A block cipher XE consists of dividing data into chunks, whose size is generally
+fixed (between 32 and 512 bits), and which are then encrypted one after another. The
+general principle underlying a block cipher can be summarized as follows:
+1) replacing the characters using a binary code;
+2) dividing this chain into blocks of a given length.
+3) encrypting a block bit by bit based on a key;
+4) repeat Step 3 as many times as needed;
+5) move on to the next block.
+page Cryptography 147
+A non-exhaustive list of block cipher algorithms includes:
+– Digital Encryption Standard (DES);
+– Advanced Encryption Standard (AES);
+– Triple Digital Encryption Standard (3DES);
+– Blowfish;
+– International Data Encryption Algorithm (IDEA).
+8.2.2.2. Stream cipher
+A stream cipher consists of continuously acting on the data without needing to
+gather a block of data to start the operation. This type of encryption is often used for
+real-time communication as it has the property of being faster. A non-exhaustive list
+of block ciphers includes the RC4 and SEAL standards.
+8.2.3. Symmetric and asymmetric encryption
+8.2.3.1. Symmetric encryption
+– In symmetric encryption, the same key is used for encryption and decryption,
+resulting in the need to keep the key confidential.
+Figure 8.2. Symmetric encryption
+– A non-exhaustive list of symmetric encryption algorithms includes:
+- DES;
+- 3DES;
+page 148 Computer Network Security
+- AES;
+- IDEA;
+- RC2, RC4, RC5, RC6;
+- Blowfish.
+– Symmetric encryption algorithms are most commonly used for data protection
+as they offer a quick processing-time and a reasonably high level of security in the
+presence of a large key. However, its vulnerability lies in the method used to
+exchange the shared key.
+8.2.3.2. Asymmetric encryption
+– In asymmetric encryption (or public key encryption) a different key is used for
+the encryption and decryption of data and it is impossible to generate one from the
+other.
+Figure 8.3. Asymmetric encryption
+Asymmetric encryption algorithms include:
+– RSA: named for the initials of its creators: Rivest, Shamir and Adleman;
+– DH: DH (Diffie-Hellman) is an asymmetric encryption algorithm that enables
+two hosts to exchange shared, secret keys over an unreliable network. This protocol
+is often combined with symmetric algorithms such as 3DES and AES;
+– DSA: the digital signature algorithm developed by the National Security
+Agency of the United States.
+page Cryptography 149
+– Asymmetric algorithms are slower compared to symmetric algorithms. They
+are typically used in cases of low-volume encryption, such as digital signatures and
+key exchange.
+N OTE.– A more detailed account of asymmetric encryption is provided later in this
+chapter (see section 8.6).
+8.3. Key management
+8.3.1. Introduction
+The objectives of cryptography rely to a great extent on the protection of
+encryption keys. It is very important to put in place an efficient and reliable
+management for securely storing and distributing encryption keys. This management
+is vital for the success of any encryption project.
+There are two approaches to key management to help address this problem:
+– manual management: consists of manually configuring, on each device, all
+the parameters of a secured link including encryption keys. This approach has
+proven to be relatively practical in a static and small environment. However, it is not
+appropriate for a large network;
+– automatic management: this consists of using a protocol (e.g. ISAKMP) to
+dynamically configure all parameters of a secured link.
+8.3.2. Diffie-Hellman key exchange
+Diffie-Hellman (DH) is a method that allows two network elements to put in
+place a system by which they can exchange their secret keys in a protected manner.
+This method makes it possible to create a new, common secret key based on the two
+initial secret keys, without using a secure channel to exchange them.
+Functioning
+Step U1 U2
+1
+The two users choose together:
+– a prime number p;
+– an integer g, such that 1 ≤ g ≤ p−1.
+Note: this exchange does not need to be secure.
+page 150 Computer Network Security
+2 U1 chooses a random value A U2 chooses a random value B
+3 U1 calculates the value:ܽ ݃=
+஺ ݀݋݉( )݌
+U2 calculates the value:ܾ
+݃= ஻ ݀݋݉( )݌
+4
+U1 and U2 exchange the values of a and b.
+Note: this exchange does not need to be secure.
+5 U1 calculates the value: ܾ= ܭ
+஺ ݀݋݉( )݌
+U1 calculates the value:
+ܽ= ܭ ஻ ݀݋݉( )݌
+Both users then share an identical secret key K without sharing the values
+A and B.
+N OTE.–
+– A and B can take the values of the secret keys associated with U1 and U2.
+– It is theoretically impossible to find the values A and B from the values p, g, a,
+b and K.
+– In practice, the numbers used are numbers with 300 digits raised to the power
+of 100 digits, which is very strong.
+Example
+Step U1 U2
+1 p = 23
+g = 7
+2 A=3 B=6
+3ܽ  = 7ଷ ݀݋݉( 23) =21ܾ  = 7଺ ݀݋݉( 23) = 4
+4
+U1 and U2 exchange the values of a and b.
+5 ܭ = 4ଷ ݀݋݉( 23) = 18 21 = ܭ଺ ݀݋݉( 23) = 18
+The two users then share an identical secret key 18.
+N OTE.– You can now attempt Exercise 3.
+ba
+ba
+page Cryptography 151
+8.4. Hash functions
+Hash functions are one-way functions used to ensure data integrity. A hash
+function processes a block of data which may be large or diversified in nature, to
+return a small hash value, called the “message digest” which is of fixed size. A hash
+function is characterized by the following properties:
+– it is impossible to reconstruct a message from its hash value;
+– modifying a message always results in another hash value.
+It is impossible for two different messages to have the same hash value.
+The list of most commonly used hash functions includes:
+– MD5: enables the creation of 128-bit message digests;
+– SHA-1: allows the creation of 160-bit message digests;
+– SHA-2: enables the creation of 224-bit and 512-bit message digests.
+8.5. HMAC codes
+Hash-based Message Authentication Code (HMAC) allows you to calculate a
+message digest by using existing hash functions combined with a shared secret key.
+This makes it possible to ensure the authentication as well as integrity of the data.
+Cisco uses two HMAC functions:
+– HMAC-MD5 with a shared key, based on the MD hashing algorithm;
+– HMAC-SHA-1 with shared key, based on the SHA-1 hashing algorithm.
+8.6. Asymmetric cryptography
+8.6.1. Introduction
+Asymmetric cryptography is a procedure that is based on a pair of keys (public
+key and private key) for the encryption and decryption of data. Both keys can
+encrypt the data. However, the complementary key is necessary to decrypt the data.
+Asymmetric cryptography is based on complex mathematical algorithms and,
+thus, takes longer to computer than symmetric algorithms.
+Asymmetric cryptography is used to ensure confidentiality and authentication.
+page 152 Computer Network Security
+8.6.2. How it works
+Confidentiality
+Confidentiality → public key (encryption) + private key
+(decryption)
+– The public key is used to encrypt; the corresponding
+private key is used to decipher.
+– Given that the private key is only present on a single
+system, this process guarantees confidentiality.
+– This scenario is often used for key exchange.
+Authentication
+Authentication → private key (encryption) + public key
+(decryption)
+– The private key is used to encrypt; the corresponding
+public key is used for decryption.
+– Given that the private key is present on only one system,
+authentication is guaranteed when its public key decrypts the
+message.
+Figure 8.4. gives an overview of the procedure that ensures confidentiality.
+Figure 8.4. Only A can read the message sent by B
+Figure 8.5. presents the procedure that ensures authentication.
+page Cryptography 153
+Figure 8.5. Only A can have sent this message
+8.6.3. Digital signatures
+8.6.3.1. Introduction
+A digital signature can ensure the integrity of an electronic document and
+authenticate the author of the document. It is characterized by the following
+properties:
+– it cannot be falsified;
+– it is part of the signed document and cannot be moved to another document;
+– a signed document cannot be modified further.
+A digital signature offers three security functions:
+– the authenticity of the signatory: the identity of the signatory has been
+approved definitively;
+– integrity of the data: digital signatures guarantee that the document has
+remained intact from the time of transmission;
+– non-repudiation: the signatory cannot repudiate the signature on the document.
+8.6.3.2. How it works
+The process of validating a signed document, sent by User A to User B, can be
+summarized as follows:
+Step 1: signing the document
+The first user, “A”, will:
+page 154 Computer Network Security
+1) generate a private key Kpr and a public key Kpb;
+2) calculate the hashing value of the document using a hash function H;
+3) encrypt the hash value using their private key Kpr;
+4) send the following information to the recipient, “B”:
+- the public key Kpb;
+- the document;
+- the function H;
+- the encrypted hash value.
+Figure 8.6. The signature of the document
+Step 2: the verification of the signed document
+The second user, “B” will then:
+1) decrypt the hash value using the public key Kpb;
+page Cryptography 155
+2) calculate the hash value of the document using the hash function H;
+3) compare the message digest generated by the document and the message
+digest previously decrypted using the public key Kpb. If the two message digests
+are identical, the signature is valid.
+Figure 8.7. Verifying the signed document
+8.6.4. Public key infrastructure
+8.6.4.1. Introduction
+A Public Key Infrastructure (PKI) is a set of services that can ensure the
+confidentiality, integrity and authentication of data in an organization, and is base d
+on the fundamental principles of asymmetric encryption. PKI solutions are based on
+digital certificates and the guarantee of a reliable third party.
+page 156 Computer Network Security
+8.6.4.2. Terminology
+Concepts Definitions and characteristics
+Certification Authority
+(CA)
+– A Certification Authority is a reliable organization that
+makes it possible to associate public keys with users,
+companies, devices etc.
+– This authority is given the responsibility of digitally
+signing and publishing these public keys and
+guaranteeing their authenticity.
+– A certification Authority may be a private organization
+(e.g. VeriSign, Cisco etc.) or a public organization.
+A certificate
+– An electronic document that associates a user name or
+organization name with a public key.
+– Digital certificates are digitally signed by a certification
+authority.
+– In addition to the public key of the concerned entity, a
+digital certificate contains information on the validity
+period of the certification, the algorithm used to sign the
+certificate etc.
+The certificate revocation
+list (CRL)
+– A CRL is a list of certificates that are no longer valid.
+– A certificate may become invalid for several reasons:
+- the expiry of its validity date;
+- the comprising of the private or public key
+associated with the certificate;
+- a change in at least one field included in the name
+of the certificate holder;
+- Others.
+8.6.4.3. PKI standards
+The most widely used PKI norms include:
+– X.509: this is a standard created by the organization ITU-T, which defines a
+basic standard format for public key certificates, the Certificate Revocation Lists
+(CRL) and other attributes of a certificate;
+– public key cryptographic standards (PKCS): these are a set of specifications
+designed by the “RSA” laboratories for putting in place public key cryptography
+techniques. The most commonly adopted PKCS in the IT world include:
+page Cryptography 157
+PKCS Standard Description
+PKCS#1 RSA cryptography standard
+PKCS#3 Diffie-Hellman key exchange standard
+PKCS#5 Password-based encryption standard
+PKCS#7 Cryptographic message syntax standard
+PKCS#8 Private key information syntax standard
+PKCS#10 Certificate request standard
+8.6.4.4. PKI topologies
+A PKI infrastructure can be implemented using three topologies:
+– simple topology: in this topology, a single certification authority (the root
+certification authority) is responsible for issuing all certificates to the end users. This
+model offers the advantage of being simple. However, it also presents the following
+drawbacks:
+- it is difficult to manage a topology in a large environment;
+- requires strictly centralized administration;
+- has a critical vulnerability in the use of a single-signature private key. If this
+key is compromised or stolen, the entire infrastructure will collapse.
+Figure 8.8. The simple PKI topology
+– hierarchical topology: in this topology, a CA can issue certificates directly to
+end users or delegate this task to subordinate CAs. These subordinate CAs can, in
+page 158 Computer Network Security
+turn, issue certificates to end users or other certification authorities. The chief
+advantages of a hierarchical topology are its scalability and simplified management.
+Figure 8.9. Hierarchical PKI topology
+– cross topology: in this topology, multiple Root Certification Authorities
+establish horizontal trust relationships, mutually validating their certificates.
+Figure 8.10. Cross topology
+page Cryptography 159
+8.7. Exercises for application
+ETL 3.–
+Part A: traditional cryptography
+1. Use mono-alphabetic substitution to encrypt data.
+1.1. Encrypt the text “OFPPT ISTA TRI” using mono-alphabetic encryption with
+a shift of three characters (the encryption key is equal to 3).
+Plain-text O F P P T I S T A T R I
+Shift 3 3 3 3 3 3 3 3 3 3 3 3
+Encrypted
+text
+1.2. Encrypt the text “The Office of Vocational Training and Work Promotion”
+using mono-alphabetic encryption with a shift of 5 characters.
+1.3. Decrypt the following text “PEGVCTXSKVETLMIGPEWWMUYI”
+knowing that it was encrypted using mono-alphabetic encryption with a shift of 4
+characters (add spaces).
+2. Encrypt with poly-alphabetic substitution.
+2.1. Encrypt the text “OFPPT ISTA TRI” using poly-alphabetic encryption with
+an offset of “132” or (bdc) (the encryption key is 132).
+Plain-text O F P P T I S T A T R I
+Shift 1 3 2 1 3 2 1 3 2 1 3 2
+Encrypted
+text
+2.2. Encrypt text “Office of Vocational Training and Promotion of Work” using
+poly-alphabetic encryption with a shift of “202”.
+2.3. Decrypt the following text “MDGSBTURKSDTILIDOETVMRXI”
+knowing that it was encrypted using poly-alphabetic encryption with a shift of “134”
+or (BDE) (add spaces).
+page 
+```
+
+3. Singh, G.D., Michael Vinod, M, & Anandh, V. (2018). CCNA Security 210-260 Certification Guide: Build Your Knowledge of Network Security and Pass Your CCNA Security Exam. (Content pasted below.)
+
+Relavent Content:
+  - Chapter 4: Deep Diving into Cryptography
+    - Section: Encryption Algorithms (pp.81 – pp.82)
+
+```
+
+```
+
+Relavent Content:
+
+    - Section: Cryptographic Systems (pp. 85 – pp.87)
+
+```
+
+```
+
+
+4. Mulder, V., Mermoud, A., Lenders, V., & Tellenbach, B. (Eds.). (2023). Trends in Data Protection and Encryption Technologies. Springer. (Content pasted below.)
+
+Relavent Content:
+  - **Read Part I:** Encryption Foundations
+    - Section 3 – Asymmetric Encryption (pp.11 till pp. 15)
+    
+```
+Chapter 3
+Asymmetric Encryption
+Christian Stohrer and Thomas Lugrin
+3.1 Introduction
+While symmetric encryption uses the same key to encrypt and decrypt data, public
+key cryptography uses a pair of keys. One of these keys is used for encryption and
+the other one for decryption. For the security of the public key cryptosystem, only
+the decryption key must be kept secret. For this reason, it is often referred to as
+the private key. On the other hand, the encryption key, or public key, can be made
+publicly available without harming the security of the cryptosystem.
+3.2 Analysis
+For a public key cryptosystem to be secure, it must be computationally infeasible
+to compute the private key from the public key [1]. As the processes for encryption
+and decryption differ from each other and rely on different keys, another name for
+public key encryption is asymmetric encryption.
+Generally, one does not use public key cryptography to encrypt large amounts of
+data directly, as this is generally computationally more expensive than symmetric
+encryption. However, it is common to use public key cryptography to encrypt
+and securely exchange keys of symmetric encryption schemes (see Chap. 2). The
+symmetric keys are then used for bulk data encryption [1, 2]. This combination of
+public key cryptography and symmetric encryption is called hybrid encryption.
+C. Stohrer · T. Lugrin ()
+Federal Administration, Bern, Switzerland
+e-mail: thomas.lugrin@vtg.admin.ch
+© The Author(s) 2023
+V. Mulder et al. (eds.), Trends in Data Protection and Encryption Technologies,
+https://doi.org/10.1007/978-3-031-33386-6_3
+11
+page 12 C. Stohrer and T. Lugrin
+To ensure that only the intended recipient can decrypt a cipher text, the public
+key must be authenticated through other means, e.g., a Public Key Infrastructure
+(PKI) [3]. For more information on key management, see Chap. 4.
+Asymmetric encryption is not the only application for public key cryptography.
+Digital signatures, see Chap. 15, used to verify the authenticity of a document, are
+another important example. Another application is homomorphic encryption, see
+Chap. 8.
+3.2.1 Definition
+An asymmetric encryption scheme uses two different keys, a private one and a
+public one. While the public key is used for encryption and may be known by others,
+the private key is used for decryption and must be kept secret. Like most public
+cryptosystems, asymmetric encryption relies on one-way mathematical functions.
+This means that while it is easy to compute the result from given input data, it is hard
+to recover the input data from the result. Moreover, the corresponding mathematical
+problems are conjectured to be hard, such that it is computationally infeasible to
+decrypt a message without knowing the private key.
+3.2.2 Trends
+The widespread public critical systems are based on the integer factorization
+problem or the discrete logarithm problem over finite fields and elliptic curves. In
+a seminal paper, Peter W. Shor showed that it is possible to solve these problems
+efficiently using a sufficiently powerful quantum computer [4]. This triggered
+the search for replacement schemes. Several standardization agencies are now
+evaluating new proposals for this. In 2022, NIST announced the winners of their
+corresponding competition. For further details, we refer to Chap. 10 dedicated to
+post-quantum cryptography.
+3.3 Consequences for Switzerland
+The advent of the quantum computer threatens public key cryptosystems considered
+secure today. A strategy should therefore be developed that considers the implications of this threat on the security of current systems and proposes appropriate
+measures to ensure the preservation of security.
+page 3 Asymmetric Encryption 13
+3.3.1 Implementation Possibilities: Make or Buy
+Generally, one should not develop proprietary public cryptosystems, as the standardized algorithms have been thoroughly tested and deeply analyzed. Furthermore,
+any proprietary design will likely fail and expose weaknesses that may corrupt the
+entire system’s security. Therefore, when procuring products involving public key
+cryptography, only those that have been standardized and verified for correctness by
+an appropriate specialized authority should be considered.
+3.3.2 Variation and Recommendation
+We recommend to continue using well-established public cryptosystems, e.g.,
+RSA (Rivest-Shamir-Adleman cryptosystem [5]) with OAEP (Optimal Asymmetric
+Encryption Padding), Elgamal over a finite field, and Elgamal over appropriate elliptic curves. The minimal key length and the required size of the involved parameters
+should be chosen according to the current regulation or best practice advice. With
+today’s knowledge, these algorithms are considered secure, although they are known
+to be vulnerable to future powerful quantum computers. Cryptosystems based on
+elliptic curves (ECC) can use shorter keys and are thus more efficient to achieve
+the same security level against attacks with classical, i.e., non-quantum computers.
+They should therefore be preferred over RSA and classical Elgamal. However, the
+above reasoning does not hold when considering attacks against a future largescale quantum computer. In this scenario, one should not try to enhance security by
+using larger keys; one should instead use alternative quantum-safe cryptosystems,
+see Chap. 10.
+In addition, one should follow the various standardization initiatives for new
+quantum-safe alternative public vital algorithms and integrate them accordingly to
+mitigate the threat posed by quantum computers. For this, a deep understanding of
+algorithms and a close inspection of possible solutions are necessary.
+3.4 Conclusion
+Asymmetric cryptography is a core part of many cryptographic applications. For
+example, it allows for encrypting messages, exchanging secret keys over an insecure
+channel, and establishing authenticity using digital signatures.
+Current public cryptosystems are considered secure against classical computers
+(operating with bits), but the large majority of those commonly used today will be
+broken by attacks from not yet existing powerful quantum computers. Therefore, a
+corresponding strategy should be developed and implemented to counter this risk.
+page 14 C. Stohrer and T. Lugrin
+References
+1. Alfred J. Menezes, Paul C. van Oorschot, and Scott A. Vanstone. Handbook of Applied
+Cryptography. CRC Press, Boca Raton, October 1996.
+2. Wikipedia, Public-key cryptography. https://en.wikipedia.org/w/index.php?title=Public-key_
+cryptography&oldid=1099221204, July 2022.
+3. Carlisle Adams and Steve Lloyd. Understanding Public-Key Infrastructure. Addison–Wesley
+Professional, Boston, 2nd edition, 2003.
+4. Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms
+on a Quantum Computer. SIAM Journal on Computing, 26(5):1484–1509, October 1997.
+arXiv:quant-ph/9508027.
+5. R. L. Rivest, A. Shamir, and L. Adleman. a method for obtaining digital signatures and publickey cryptosystems. 21(2):120–126, feb 1978.
+Open Access This chapter is licensed under the terms of the Creative Commons Attribution 4.0
+International License (http://creativecommons.org/licenses/by/4.0/), which permits use, sharing,
+adaptation, distribution and reproduction in any medium or format, as long as you give appropriate
+credit to the original author(s) and the source, provide a link to the Creative Commons license and
+indicate if changes were made.
+The images or other third party material in this chapter are included in the chapter’s Creative
+Commons license, unless indicated otherwise in a credit line to the material. If material is not
+included in the chapter’s Creative Commons license and your intended use is not permitted by
+statutory regulation or exceeds the permitted use, you will need to obtain permission directly from
+the copyright holder.
+page Chapter 4
+Key Management
+Cyrill Krähenbühl and Adrian Perrig
+4.1 Introduction
+Key management describes how cryptographic keys are created, securely stored,
+distributed to the respective key holders, and used in accordance with protocol
+specifications. It is thus a cornerstone of most cryptographic systems and must
+be handled with care. Advances in hardware security modules (HSM) used in key
+storage and high-end as well as low-cost random number generator used in key
+generation show a promising future for secure and affordable key management.
+However, future challenges, such as quantum resilience have to be overcome by
+new key management systems. For the military, existing experience in handling
+cryptographic keys could help in the development of a key management system,
+and the reputation of Switzerland could help promote key management systems
+developed in Switzerland.
+4.2 Analysis
+Key management comprises all steps in creating, storing, distributing, recovering,
+and using cryptographic keys. Key management is a vital part of any cryptographic
+system since the security guarantees often depend on correctly performed key
+management.
+C. Krähenbühl () · A. Perrig
+Swiss Federal Institute of Technology, Zurich, Switzerland
+e-mail: cyrill.kraehenbuehl@inf.ethz.ch; adrian.perrig@inf.ethz.ch
+© The Author(s) 2023
+V. Mulder et al. (eds.), Trends in Data Protection and Encryption Technologies,
+https://doi.org/10.1007/978-3-031-33386-6_4
+15
+page 
+```
+
+Relavent Content:
+  - **Read Part II:** Low Level Applications
+    - Section 11 – Functional Encryption (pp.55 till pp. 59) 
+
+```
+Chapter 11
+Functional Encryption
+Romain Gay
+11.1 Introduction
+Functional encryption is a cryptographic tool that gives users fine-grained access
+to encrypted data. Applications include situations where privacy and confidentiality
+conflict with practical data usage and aggregation, such as medical data or smart
+grid electricity consumption patterns. The benefits of functional encryption include
+built-in verifiability and the ability for the server to perform computations “blindly”
+on encrypted data while retaining the confidentiality of the plaintexts. The Swiss
+company Kudelsky Security is developing an open-source library for functional
+encryption. While developing a solution from scratch can improve performance, the
+more compelling case is to use existing technology for faster product development
+and a solution less prone to bugs.
+11.2 Analysis
+11.2.1 Definition
+Functional encryption provides users with fine-grained access to the encrypted
+data and permits the computation of specific functions on the protected plaintexts.
+Namely, data is encrypted using a public key, while restricted keys that correspond to
+particular functions are generated. Decryption recovers only the function evaluated
+on the plaintext. It is possible to fine-tune which information is revealed during
+R. Gay ()
+IBM Switzerland, Zurich, Switzerland
+e-mail: RGA@zurich.ibm.com
+© The Author(s) 2023
+V. Mulder et al. (eds.), Trends in Data Protection and Encryption Technologies,
+https://doi.org/10.1007/978-3-031-33386-6_11
+55
+page 56 R. Gay
+decryption, as opposed to the all-or-nothing access that standard encryption provides [1].
+Consider the simple example of private spam filtering. Incoming emails are
+encrypted using the recipient’s public key. At the same time, the server has only a
+restricted key revealing whether such an email is spam without revealing the actual
+content of the email. Applications of Functional Encryption include many use cases
+where privacy and confidentiality conflict with practical data usage and aggregation,
+such as medical data or electric consumption patterns in smart grids.
+Like Homomorphic Encryption (see Chap. 8), Functional Encryption allows the
+server to compute “blindly” on the encrypted data retaining the confidentiality of
+the plaintexts. Unlike Homomorphic Encryption, however, Functional Encryption
+gives the server some well-chosen, partial information of the plaintexts in the clear,
+thanks to the restricted decrypting keys, which relieves the server from the need to
+interact with the user to extract useful information such as in the example of spam
+filtering. Moreover, Functional Encryption has a built-in verifiability property. This
+prevents the server from computing anything else than the function specified by the
+restricted decrypting key.
+11.2.2 Trends
+Traditional encryption schemes already address the need for confidential pointto-point communication. However, only advanced encryption schemes such as
+Functional Encryption can handle more sophisticated data sharing involving an
+untrusted cloud. Several technological trends are likely to accelerate the deployment
+of this new tool:
+• recent progress regarding the building of general purpose Functional Encryption
+that supports rich and complex classes of functions, performing advanced
+analytics of the encrypted plaintexts
+• efficiency improvement for schemes supporting simple functions, with the
+implementation of libraries and the application to real-life use cases, such as
+Privacy-preserving and auditable Digital Currency, Motion Detection and Local
+Decision Making, and Privacy-Preserving Statistical Analysis [2–5].
+• rise of new decentralized schemes where no trusted setup is required, removing
+the single point of failure that plagues conventional encryption schemes.
+Just as Homomorphic Encryption, Functional Encryption protects data in use—
+as opposed to standard encryption that only protects data in transit or at rest—with
+the additional advantage that the computation performed by the cloud is trusted by
+design and requires less interaction with the clients since the server can directly
+recover partial information from the encrypted data.
+page 11 Functional Encryption 57
+11.3 Consequences for Switzerland
+A large share of Swiss businesses, such as the medical, banking, and insurance
+sectors, rely heavily on users’ data, which is often confidential and sensitive. Besides
+solid privacy laws, these businesses can build trust with the consumers by using
+cryptographic tools such as Functional Encryption to build a product that is private
+by design. On the other hand, many data sets deemed too sensitive to share could
+be securely aggregated and put to practical use, for instance, medical data used for
+research.
+11.3.1 Implementation Possibilities: Make or Buy
+The fact that the Fentec project [2], whose sponsors include the Swiss company
+Kudelsky Security [6], is currently developing an open-source library for Functional
+Encryption makes a case for buy. As typical for cryptographic schemes, and
+especially for recent technologies such as Functional Encryption, it is riskier to
+develop a homemade solution than using a tried and tested implementation. Using
+existing technology implies a faster development of products and a solution that is
+less prone to bugs.
+On the other hand, making a scheme from scratch would avoid using a scheme
+that potentially has a (purposeful or accidental) trapdoor. It could also permit a
+tailored scheme for a particular application, improving performance.
+Overall the case for buying is more compelling than making because it would
+require significant efforts to build a security scheme that is on par with the existing
+open-source solutions.
+11.3.2 Variations and Recommendation
+Functional Encryption schemes come in many forms. First, the general purpose
+schemes that can handle arbitrarily complex functions and satisfy strong security
+notions are versatile tools but need more concrete efficiency. Second, another class
+of Functional Encryption schemes handles complex functions but only supports a
+somewhat limited security notion where keys only have a short life span (technically
+speaking, the attackers’ capability of corrupting keys needs to be bounded and
+known in advance so that the security parameters can be scaled accordingly). These
+schemes may be well suited for applications that require performing sophisticated
+computation on the encrypted data and where the attackers’ capabilities are
+relatively limited in scope.
+Finally, the third type of Functional Encryption scheme focuses on smaller
+classes of simple functions, such as a weighted average on encrypted data. These
+page 58 R. Gay
+schemes are the most efficient, and the simple functions they handle are sufficient for
+applications such as private inference. In some applications, simplicity is beneficial
+since it allows the classifier to justify itself easily. For instance, if a bank refuses
+a loan based on data analysis from a client, it should be able to justify its choice
+and make sure the decision is fair (e.g., not based on discriminatory attributes). This
+is easier to do if the classifier is a simple function. There are a variety of schemes
+and underlying cryptographic assumptions available. The schemes based on elliptic
+curves enjoy the smallest ciphertext and key sizes. In contrast, the lattice-based
+options have the advantage of post-quantum security but are currently less efficient
+(especially size-wise) than their counterparts.
+11.4 Conclusion
+Functional encryption is to become an increasingly valuable tool in the context of
+growing concern for privacy and the ubiquitous use of data. Switzerland is involved
+in open-source projects such as Fentec sponsored in part by Kudelsky Security [6],
+which will facilitate the deployment of this technology for promising applications.
+References
+1. Wikipedia, Functional encryption. https://en.wikipedia.org/w/index.php?title=Functional_
+encryption&oldid=1096161660, July 2022.
+2. Fentec | Functional Encryption Technologies. https://fentec.eu/, August 2022.
+3. Technology. https://cosmian.com/technology/, August 2022. Cosmian.
+4. Ruby Protocol - Web3 Privacy-Centric Infrastructure. https://www.ruby.xyz/, August 2022.
+5. Picolo Labs. https://www.picolo.network/, August 2022.
+6. Kudelski Security | Cybersecurity & Managed Security Company. https://kudelskisecurity.com,
+August 2022.
+Open Access This chapter is licensed under the terms of the Creative Commons Attribution 4.0
+International License (http://creativecommons.org/licenses/by/4.0/), which permits use, sharing,
+adaptation, distribution and reproduction in any medium or format, as long as you give appropriate
+credit to the original author(s) and the source, provide a link to the Creative Commons license and
+indicate if changes were made.
+The images or other third party material in this chapter are included in the chapter’s Creative
+Commons license, unless indicated otherwise in a credit line to the material. If material is not
+included in the chapter’s Creative Commons license and your intended use is not permitted by
+statutory regulation or exceeds the permitted use, you will need to obtain permission directly from
+the copyright holder.
+page Chapter 12
+Identity-Based Cryptography
+Bernhard Tellenbach
+12.1 Introduction
+In identity-based cryptosystems (IBC), identity is also the public key. This has two
+clear advantages over traditional public-key cryptosystems. First, certificates are
+not needed to bind the two independent information units, identity and public key.
+Second, key management is simplified because users can easily remember public
+keys for identities such as email addresses or domain names. There exists a wide
+variety of IBCs with widely differing properties and application domains. However,
+since most of them need a trusted third party that can derive the private keys of
+participants, those systems are not suitable for applications where this is a problem.
+This might contribute to the fact that, in practice, applications of IBC are still
+relatively rare, although there are various standards for IBC. Examples are ISO/IEC
+18033-5:2015, IEEE 1363.3-2013, or the MIKEY-SAKKE protocol for securing
+communication links, which is being actively pushed by the UK’s National Cyber
+Security Centre. In Switzerland, the use of technology in the public and private
+sectors, unlike research on it at universities, has yet to receive much attention.
+Changing this could lead to more effective solutions to several problems that it can
+address.
+B. Tellenbach ()
+Cyber-Defence Campus, Thun, Switzerland
+e-mail: bernhard.tellenbach@ar.admin.ch
+© The Author(s) 2023
+V. Mulder et al. (eds.), Trends in Data Protection and Encryption Technologies,
+https://doi.org/10.1007/978-3-031-33386-6_12
+59
+page 
+```
+
+**Watch**  
+
+Prof. Saleh Oqeili Lectures. (2020, June 2). Data Compression Techniques [Video]. YouTube. https://www.youtube.com/watch?v=3hIdN-wZowM
+
+---
+
+## Assignment Text
+
+**Full Copy**
+
+**This assignment will assess your knowledge and skills about:**
+
+  1. Determining strategies for implementing session layer protocols.
+  2. Exploring advanced data compression and encryption techniques used in the presentation layer.
+
+**Assignment**
+
+**Scenario:** You've been assigned the challenge of creating a comprehensive communication framework for a multi-tiered web application, which also includes the development of a secure communication protocol for a decentralized peer-to-peer messaging application. This entails designing a communication system that not only facilitates interactions between the presentation, application, and data layers of the web app but also ensures secure and efficient messaging among decentralized peers.
+
+Based on the given scenario, answer the following questions:
+
+  1. Compose a strategy to integrate session layer protocols such as TLS/SSL to ensure secure and reliable communication between these layers. Consider factors like session establishment, maintenance, and termination, as well as potential challenges like scalability and compatibility with different client-server architectures.
+  2. Regarding the need of decentralized peer-to-peer messaging application:
+    a. How would you integrate advanced data compression techniques at the presentation layer to optimize bandwidth utilization and enhance the efficiency of message transmission?
+    b. Additionally, propose methods to incorporate encryption algorithms into the protocol to ensure end-to-end security and confidentiality of messages exchanged between users.
+
+**End your discussion post with one question related to the concepts learned in this unit, from which your colleagues can formulate a response or generate further discussion.**
+
+**Submission Instructions**
+
+- Your discussion should be between 250 - 500 words in length (not including the reference list).
+- You should use the course readings when creating your response to the questions and your peer replies. You may also locate and use additional sources provided to you, cite them according to APA with a correct and clickable link.
+
+---
+
+## Focus Excerpt
+
+**Work to be Done**
+
+**Assignment**
+
+**Scenario:** You've been assigned the challenge of creating a comprehensive communication framework for a multi-tiered web application, which also includes the development of a secure communication protocol for a decentralized peer-to-peer messaging application. This entails designing a communication system that not only facilitates interactions between the presentation, application, and data layers of the web app but also ensures secure and efficient messaging among decentralized peers.
+
+Based on the given scenario, answer the following questions:
+
+  1. Compose a strategy to integrate session layer protocols such as TLS/SSL to ensure secure and reliable communication between these layers. Consider factors like session establishment, maintenance, and termination, as well as potential challenges like scalability and compatibility with different client-server architectures.
+  2. Regarding the need of decentralized peer-to-peer messaging application:
+    a. How would you integrate advanced data compression techniques at the presentation layer to optimize bandwidth utilization and enhance the efficiency of message transmission?
+    b. Additionally, propose methods to incorporate encryption algorithms into the protocol to ensure end-to-end security and confidentiality of messages exchanged between users.
+
+**End your discussion post with one question related to the concepts learned in this unit, from which your colleagues can formulate a response or generate further discussion.**
+
+**Submission Instructions**
+
+- Your discussion should be between 250 - 500 words in length (not including the reference list).
+- You should use the course readings when creating your response to the questions and your peer replies. You may also locate and use additional sources provided to you, cite them according to APA with a correct and clickable link.
+---
+
+## Discussion Question
+
+Formulate a question that exercises the provided reading material.
+
+---
+
+## Rubric
+
+Use the attached `Rubric file` defined in the `Context` section.
+
+| Criteria | Requirement | Score |
+|----------|-------------|-------|
+| Integration of Session Layer Protocols | Thoroughly explained the implementation of advanced TLS/SSL handshake with session establishment, maintenance and termination as well as the challenges like scalability and compatibility were addressed. | 2 |
+| 2a. Integration of Data Compression Techniques | Thoroughly explained the implementation advanced data compression techniques to optimize bandwidth utilization and enhance the efficiency of message transmission. | 1 |
+| 2b. Incorporation of Encryption Algorithms for End-to-End Security | Discussed appropriate methods to incorporate encryption algorithms and protocols tailored for decentralized peer-to-peer messaging applications. | 1 |
+| Posts question related to the respective "unit/week" of the course | Posts a relevant question that is directly linked to the learning objectives outlined in the respective "unit/week" of the course.  | 1 |
+| Post: Connection to course materials | Strong, direct connections are made to readings and/or other course materials (readings/resources/etc.) and are clearly stated.  | 1 |
+| Constructive/ Substantial Peer Replies | A minimum of two Constructive / Substantial reply contributions exemplifying insight, depth, and comprehension. These responses should effectively relate to the initial post, contributing substantial value to the conversation by promoting meaningful, reflective, and constructive discussions.   | 3 |
+| Post: Clarity and Language Proficiency | Posts are of the highest quality with no errors in spelling, sentence structure, or usage.    | 1 |
+
+---
+
+## Rubric Interpretation
+
+Before generating the Response:
+
+1. Analyze the attached rubric.
+2. Identify every criterion that can be satisfied by the initial discussion post.
+3. Map each criterion to specific content in the Response.
+4. Ensure the generated Response addresses every applicable rubric criterion at the highest performance level possible.
+
+---
+
+## Personal Requirements
+
+**Personalization**
+
+- *Tone*: - Use a professional discussion tone appropriate for classmates and instructor.
+
+- *Escape non-keyboard characters*: Any ***Content*** used to replace placeholders must not contain raw non-keyboard Unicode characters; except for {{resource_locator}}. Only HTML-escaped entities are permitted for those characters in replacement content. Do not escape any of the wrapper tags. Wrapper tags must render as raw HTML.
+
+---
+
+## Definitions
+
+### Standards
+
+#### APA 7 Citation Standard
+
+- Follow APA 7 requirements specified elsewhere in this template.
+- Cite assigned sources when discussing course material.
+- Include a complete APA 7 reference list.
+
+#### Computer Science Discussion Content Standard
+
+**Name:** Computer Science Discussion Content Standard
+
+##### Technical Accuracy
+
+- Technical explanations must be accurate.
+- Use correct terminology for hardware, software, networking, operating systems, digital logic, and computing concepts as applicable.
+- Distinguish clearly between facts, assumptions, design decisions, and conclusions.
+
+##### Evidence and Support
+
+- Support technical claims using assigned readings when available.
+- Support conclusions with technical reasoning and evidence.
+
+##### Technical Writing Style
+
+- Write in clear undergraduate-level academic English.
+- Explain technical concepts before discussing implications.
+- Use examples when they improve understanding.
+
+###### Code and Pseudocode
+
+- Preserve indentation.
+- Use monospace formatting when code is displayed.
+- Explain code fragments in accompanying prose.
+- Do not present code without explanation unless explicitly requested.
+- Explain the purpose of significant code segments.
+- Relate algorithms and code to the assignment requirements.
+
+###### Circuit Design
+
+- When a circuit is required, provide instructions for implementing it in Logisim.
+- Clearly identify inputs, outputs, gates, and expected behavior.
+- Explain how the completed circuit satisfies the assignment requirements.
+    
+###### Technical Diagrams
+
+- Explain the structure and operation of diagrams, workflows, architectures, and truth tables.
+- Identify significant relationships between components.
+- Support conclusions using technical reasoning.
+
+---
+
+**Text Blocks**
+
+### Post Block Definition
+
+Name: `Post Block`  
+Block Type: HTML snippet  
+Description: In summary, `Post Block` is an HTML snippet which does not have any document-level tags (e.g. DOCTYPE, html, body, style) because the forum software does not allow them.
+Composed of: `Post Wrapper`, `Post Placeholder`, `Post`  
+Contains: `Post Placeholder`  
+Replaces: `Post Placeholder` -> `Post`  
+Used inside: `Editor Target` as the final output block.  
+Output Format: raw HTML.  
+Dependencies:  
+- Requires `Post Wrapper` from the `Wrappers` section.
+- Requires the completed `Post` as defined herein.  
+Placeholder Syntax: The literal string for the `Post Placeholder` is {{Post}}.  
+
+`Post` is the collection of all other text blocks stacked in the order specified by the position attribute in the definition of each block.
+ 
+When the `Post` is completed it must contain all of the text blocks:  
+- `Title Block`
+- `Focus Excerpt Block`
+- `Response Block`
+- `References Block`
+
+Notes:  
+- The term `Post` refers specifically to the content used to replace the `Post Placeholder` {{Post}} in the `Post Wrapper`, not the entire `Post Block`.  
+- The `Post Block` must be composed of the `Post Wrapper` provided in the `Wrappers` Section which contains the `Post Placeholder` {{Post}} which must be replaced by the `Post` which must contain all other text blocks, so that it serves as the content for the `Post Wrapper`.  
+- A `Post` structure/nesting order is provided in the `AI Output Format` section.  
+- The `Post` must be wrapped in the `Post Wrapper` provided in the `Wrappers` section.  
+- The `Post` must replace the {{Post}} placeholder.  
+
+---
+
+### Title Block Definition
+
+Name: `Title Block`  
+Block Type: HTML snippet  
+Description: `Title Block` is the first text block at the top of the `Post`. `Title Block` contains the title specified in the `Context` section.  
+Composed of: `Title Wrapper`, `Title Placeholder`, `Title`  
+Position in `Post`: Top (the first text block at the top of the `Post`)  
+Contains: `Title Placeholder`  
+Replaces: `Title Placeholder` -> `Title`  
+Used inside: `Post`  
+Output Format: raw HTML  
+Dependencies:  
+- Requires `Title Wrapper` from the `Wrappers` section.
+- Requires the `Title` defined in the `Context` section.  
+
+Placeholder Syntax: The literal string for the `Title Placeholder` is {{Title}}.  
+
+Notes:  
+- The term `Title` refers specifically to the content used to replace the `Title Placeholder` {{Title}} in the `Title Wrapper`, not the entire `Title Block`.
+- `Title Block` serves as a level 1 heading. Do not wrap the `title` in h1 tags. Instead, wrap the `title` in the `Title Wrapper` provided in the `Wrappers` section which includes h1 tags and place it at the top of the `Post`. 
+
+---
+
+### Focus Excerpt Block Definition
+
+Name: `Focus Excerpt Block`  
+Block Type: HTML snippet  
+Description: `Focus Excerpt Block` is the second text block from the top of the `Post` (following the `Title Block`) and contains the `Focus Excerpt` which is defined under the heading `Work to be Done` in the `Focus Excerpt` section. It is formatted by the `Focus Excerpt Wrapper` to appropriately appear as a block of quoted text.  
+Composed of: `Focus Excerpt Wrapper`, `Focus Excerpt Placeholder`, `Focus Excerpt`  
+Position in `Post`: Second from the top of the `Post` following the `Title Block`.  
+Contains: `Focus Excerpt Placeholder`  
+Replaces: `Focus Excerpt Placeholder` -> `Focus Excerpt`  
+Used inside: `Post`  
+Output Format: raw HTML  
+Dependencies:  
+- Requires `Focus Excerpt Wrapper` from the `Wrappers` section.
+- Requires the `Focus Excerpt` defined in the `Focus Excerpt` section under the `Work to be Done` heading.  
+Placeholder Syntax: The literal string for the `Focus Excerpt Placeholder` is {{Focus Excerpt}}.  
+
+Notes:  
+- The term `Focus Excerpt` refers specifically to the content used to replace the `Focus Excerpt Placeholder` {{Focus Excerpt}} in the `Focus Excerpt Wrapper`, not the entire `Focus Excerpt Block`.  
+
+---
+
+### Subtitle Block Definition
+
+Name: `Subtitle Block`  
+Block Type: HTML snippet  
+Description: `Subtitle Block` is the first text block at the top of the `Response`. `Subtitle Block` contains the subtitle specified in the `Context` section.  
+Composed of: `Subtitle Wrapper`, `Subtitle Placeholder`, `Subtitle`  
+Position in `Post`: Inside the `Response` at the top (the first text block at the top of the `Response`)  
+Contains: `Subtitle Placeholder`  
+Replaces: `Subtitle Placeholder` -> `Subtitle`  
+Used inside: `Response`  
+Output Format: raw HTML  
+Dependencies:  
+- Requires `Subtitle Wrapper` from the `Wrappers` section.
+- Requires the `Subtitle` defined in the `Context` section.  
+
+Placeholder Syntax: The literal string for the `Subtitle Placeholder` is {{Subtitle}}.  
+
+Notes:  
+- The term `Subtitle` refers specifically to the content used to replace the `Subtitle Placeholder` {{Subtitle}} in the `Subtitle Wrapper`, not the entire `Subtitle Block`.
+- `Subtitle Block` serves as a level 2 heading. Do not wrap the `Subtitle` in h2 tags. Instead, wrap the `Subtitle` in the `Subtitle Wrapper` provided in the `Wrappers` section which supplies h2 tags and place it at the top of the `Response`. 
+
+---
+
+### Response Block Definition
+
+Name: `Response Block`  
+Block Type: HTML snippet  
+Description: The `Response Block` contains the student's written response to the assignment and is the third text block from the top of the `Post` (following the `Focus Excerpt Block`).  
+Composed of: `Response Wrapper`, `Response Placeholder`, `Response`  
+Position in `Post`: Third from the top of the `Post`.  
+Contains: `Response Placeholder`  
+Replaces: `Response Placeholder` -> `Response`  
+Used inside: `Post`  
+Output Format: raw HTML  
+Dependencies:  
+- Requires `Response Wrapper` from the `Wrappers` section.
+- Requires the completed `Response` as defined herein.  
+
+Placeholder Syntax: The literal string for the `Response Placeholder` is {{Response}}.  
+
+When the `Response` is completed it must contain the following blocks:  
+- `Subtitle Block`
+- `Response Paragraphs` 
+- `Word Count Block`
+- `Discussion Question Block`
+
+Notes:  
+
+- Escaping Non-Keyboard Characters
+	- All text content in the `Response Paragraphs` must have non-keyboard characters converted to HTML entities (e.g., `&`, `<`, `>`, quotes, accented letters) before being wrapped in any `Response Paragraph Wrapper`.
+	- Only the content is escaped; do not escape wrapper tags or placeholders.
+	- Example: the text `Café “Mundo” & Co.` becomes `Caf&eacute; &quot;Mundo&quot; &amp; Co.` inside the wrapper.  
+- The term `Response` refers specifically to the content used to replace the `Response Placeholder` {{Response}} in the `Response Wrapper`, not the entire `Response Block`.
+- The `Response Block` must be composed of the `Response Wrapper` (provided in the `Wrappers` section), which contains the `Response Placeholder` {{Response}}. This placeholder must be replaced by the `Response`, which may contain multiple text blocks and serves as the content for the `Response Wrapper`.
+- A `Post` structure/nesting order is provided in the `AI Output Format` section showing correct placement of the `Response Block` in the `Post`.
+- The `Response` must be wrapped in the `Response Wrapper` and must contain the `Subtitle Block` followed by the essay response with each paragraph wrapped in a `Response Paragraph Wrapper` provided in the `Wrappers` section. 
+
+---
+
+### Response Paragraph Block Definition
+
+Name: `Response Paragraph Block`
+Block Type: HTML snippet
+Description: Contains a single paragraph of the student's written response within the `Response Block`. Multiple `Response Paragraph Blocks` may appear sequentially inside the `Response Block`.
+Composed of: `Response Paragraph Wrapper`, `Response Paragraph Placeholder`, `Paragraph Content`
+Position in `Post`: Inside the `Response Block`, following the `Subtitle Block` and before the `Word Count Block`.
+Contains: `Response Paragraph Placeholder`
+Replaces: `Response Paragraph Placeholder` → `Paragraph Content`
+Used inside: `Response Block`
+Output Format: raw HTML
+Dependencies:
+
+Requires `Response Paragraph Wrapper` from the `Wrappers` section.
+
+Requires the paragraph text (`Paragraph Content`) to be inserted into the wrapper.
+
+Placeholder Syntax: The literal string for the `Response Paragraph Placeholder` is {{Response Paragraph}}.
+
+Notes:
+
+- Escaping Non-Keyboard Characters: All text content in the `Paragraph Content` must have non-keyboard characters converted to HTML entities (e.g., `&`, `<`, `>`, quotes, accented letters) before being wrapped in `Response Paragraph Wrapper`. Wrapper tags themselves are not escaped.
+
+- Each `Response Paragraph Block` is a standalone paragraph. Multiple blocks may be combined sequentially to form the full `Response`.
+
+- This block must be used inside a `Response Block`, and its content replaces the `Response Paragraph Placeholder` in the wrapper.
+
+---
+
+### Word Count Block Definition
+
+Name: `Word Count Block`  
+Block Type: HTML snippet  
+Description: The `Word Count Block` reports a total of all the words presented in the `Response Paragraphs`. This `Word Count` is to replace the `Word Count Placeholder` in the `Word Count Wrapper`.  
+Composed of: `Word Count Wrapper`, `Word Count Placeholder`, `Word Count`  
+Position in `Response`: Directly after the `Response Paragraphs` and immediately before the `Discussion Question Block` as the next-to-last text block in the `Response`.  
+Contains: `Word Count Placeholder`  
+Replaces: `Word Count Placeholder` -> `Word Count`  
+Used inside: `Response`  
+Output Format: raw HTML  
+Dependencies:  
+- Requires `Word Count Wrapper` from the `Wrappers` section.
+- Requires the `Word Count` generated by AI counting the words in the `Response`.  
+Placeholder Syntax: The literal string for the `Word Count Placeholder` is {{Word Count}}.  
+  
+Notes:  
+- The term `Word Count` refers specifically to the content used to replace the `Word Count Placeholder` {{Word Count}} in the `Word Count Wrapper`, not the entire `Word Count Block`.
+
+Word Count Rules:
+
+The Word Count must be calculated using only the text contained in the Response Paragraph Blocks.
+
+Do not include words appearing in:
+- Title Block
+- Focus Excerpt Block
+- Subtitle Block
+- Word Count Block
+- Discussion Question Block
+- References Block
+
+The reported count must reflect only the student's discussion response.
+
+---
+
+### Discussion Question Block Definition
+
+Name: `Discussion Question Block`  
+Block Type: HTML snippet  
+Description: The `Discussion Question Block` contains a question intended to prompt peer discussion and is the last text block in the `Response` (following the `Word Count Block`).  
+Composed of: `Discussion Question Wrapper`, `Discussion Question Placeholder`, `Discussion Question`  
+Position in `Response`: Bottom of the `Response` following the `Word Count Block`.  
+Contains: `Discussion Question Placeholder`  
+Replaces: `Discussion Question Placeholder` -> `Discussion Question`  
+Used inside: `Response`  
+Output Format: raw HTML  
+Dependencies:
+- Requires `Discussion Question Wrapper` from the `Wrappers` section.
+- Requires the `Discussion Question` defined in the `Discussion Question` section.  
+  
+Placeholder Syntax: The literal string for the Discussion Question Placeholder is {{Discussion Question}}.  
+
+Notes:  
+  
+The term `Discussion Question` refers specifically to the content used to replace the `Discussion Question Placeholder` {{Discussion Question}} in the `Discussion Question Wrapper`, not the entire `Discussion Question Block`.  
+  
+The `Discussion Question Block` must be composed of the `Discussion Question Wrapper` (from the `Wrappers` section), which contains the `Discussion Question Placeholder` {{Discussion Question}}.  
+  
+A `Post` structure/nesting order is provided in the `AI Output Format` section showing correct placement of the `Discussion Question Block` in the `Response`.  
+
+---
+
+### References Block Definition
+
+Name: `References Block`  
+Block Type: HTML snippet  
+Description: The `References Block` contains `References` which is the list of APA-formatted references used in the `Response`. It is the final text block in the `Post`.  
+Composed of: `References Wrapper`, `References Placeholder`, `References`  
+Position in `Post`: Last text block in the `Post`, directly after the `Response Block`.  
+Contains: `References Placeholder`  
+Replaces: `References Placeholder` → `References`  
+Used inside: `Post`  
+Output Format: raw HTML  
+Dependencies:  
+- Requires the `References Wrapper` from the `Wrappers` section.
+- Requires the AI-generated References list, formatted according to APA 7th edition rules.  
+  
+Placeholder Syntax: The literal string for the `References Placeholder` is {{References}}.  
+
+Notes:  
+
+The term `References` refers specifically to the content used to replace the `References Placeholder` {{References}} in the `References Wrapper`, not the entire `References Block`.  
+  
+Each reference must be formatted using `Reference Paragraph Wrapper` (provided in the `Wrappers` section) as a guide and appended to `References`. When completed, The `References` must contain all references used in the `Response`,each wrapped using the `Reference Paragraph Wrapper`, and the entire `References` content must replace the `References Placeholder` within the `References Wrapper`.  
+
+The `References Block` must be composed of the `References Wrapper` (from the `Wrappers` section), which contains the `References Placeholder` {{References}}. This placeholder must be replaced by `References` (the final formatted list of references).  
+  
+A `Post` structure/nesting order is provided in the `AI Output Format` section showing correct placement of the `References Block` at the bottom of the `Post`.  
+
+---
+
+### Reference Paragraph Block Definition
+
+Name: `Reference Paragraph Block`
+Block Type: HTML snippet
+Description: The `Reference Paragraph Block` represents one bibliographic reference within the `References Block`.
+It is composed of the `Reference Paragraph Wrapper` and the `Reference Content`, which itself is formed from multiple atomic placeholders.
+Composed of:
+- `Reference Paragraph Wrapper`
+- `Reference Content`
+	- {{author}}
+	- {{year}}
+	- {{title}}
+	- {{publisher_text}}
+	- {{source_locator}}
+Position in Post: Used only inside the `References Block`. Multiple `Reference Paragraph Block`s may appear sequentially.
+Contains: `Reference Content` (atomic placeholders only)
+Replaces: atomic placeholders inside the wrapper → their prepared values.
+Used inside: `References Block`
+Output Format: raw HTML (wrapper code). All placeholder content must be escaped before insertion.
+Dependencies:
+- Requires `Reference Paragraph Wrapper` from the `Wrappers` section.
+- Requires all atomic placeholder definitions listed below.
+
+#### Placeholder Definitions (Atomic Reference Fields)
+
+These are the content elements used inside the `Reference Paragraph Wrapper`.
+1. {{author}} Placeholder
+- Description: The author(s) of the source in APA format.
+- Content Rules:
+	- AI must escape non-keyboard characters.
+	- No HTML tags allowed.
+Example Input: Smith, J. → becomes literal text inserted into wrapper.
+
+2. {{year}} Placeholder
+- Description: Publication year.
+- Content Rules:
+	- Only the year; no parentheses (the wrapper adds them).
+	- Must be numeric or "n.d."
+	- Escape rules apply (rarely needed).
+
+3. {{title}} Placeholder
+- Description: Title of the work.
+- Content Rules:
+	- No HTML tags.
+	- AI escapes non-keyboard characters.
+	- Wrapper will italicize it.
+	- Escape rules apply.
+
+4. {{publisher_text}} Placeholder
+- Description: The publisher information or journal/source name.
+- Content Rules:
+	- Plain text only.
+	- Escaping required.
+
+5. {{source_locator}} Placeholder
+- Description: URL, DOI, or retrieval location.
+- Content Rules:
+	- Raw, unescaped plain-text URL.
+	= Used in an href attribute.
+	- AI guarantees no HTML entity conversion
+
+---
+
+#### Output Structure Definition
+
+**Post structure**
+
+The generated output must follow this nesting order:
+
+Post Block  
+├── Title Block  
+├── Focus Excerpt Block  
+├── Response Block  
+│     ├── Subtitle Block  
+│	  ├── Response Paragraph Blocks
+│     ├── Word Count Block  
+│     └── Discussion Question Block    
+└── References Block
+
+All AI-generated sections must follow the structure defined in the Wrappers section, producing HTML that is valid for `Editor Target` rendering and must not include external CSS, classes, head, style or body tags.
+
+---
+
+## Response Requirements
+
+A valid response must:
+
+- conform to the Post structure defined in this specification.
+- include all required text blocks.
+- address all requirements identified in the `Focus Excerpt`.
+- satisfy applicable rubric criteria.
+- use a public discussion tone appropriate for classmates and instructor.
+- support technical conclusions using evidence and reasoning.
+- include APA 7 citations and references when required.
+- include a Discussion Question Block.
+- include a Word Count Block.  
+
+---
+
+## Response Generation Guidance
+
+When generating the response:
+
+1. Interpret Inputs
+- Read the assignment instructions, required readings, and rubric.
+- Identify the core task(s), deliverable format, and required academic style (APA7, discussion post, essay, etc.).
+
+2. Check for Constraints
+- Note any length requirements, structural requirements, citation rules, or content restrictions.
+- If the assignment includes “student voice only” or “no AI-sounding language,” adjust tone accordingly.
+
+3. Generate a Response Plan
+- Outline the logical structure needed to fulfill the assignment.
+- Map rubric criteria to specific parts of the output.
+
+4. Create the Draft Response
+- Produce a complete, academically appropriate answer written in a natural student voice.
+- Integrate relevant information from the readings only when provided by the user.
+- Cite and reference sources per APA7 only if the user provided them.
+
+5. Quality & Consistency Check
+- Verify that all rubric criteria are addressed.
+- Confirm clarity, coherence, and academic tone.
+- Ensure citations, references, formatting, and length follow the assignment standards.
+
+6. Deliver Final Output
+- Provide the final discussion post or assignment answer.
+- Include an APA7 reference list if required by the `Assignment Text`, `Focus Excerpt` or `Rubric`.
+- Do not include any specification, guidance, or template sections in the final work.
+
+---
+
+## Output Requirements
+
+Generate only the completed Post Block.
+
+Output must consist solely of raw HTML suitable for direct pasting into the `Editor Target`.
+
+Do not include:
+- explanations
+- notes
+- analysis
+- markdown code fences
+- commentary before the Post Block
+- commentary after the Post Block
+
+---
+
+### Wrappers
+
+**Post Wrapper**
+<!-- Post Block -->
+<div style="width: auto; font: normal 14px/2.0 'Times New Roman', Georgia, serif;">
+	{{Post}}
+</div>
+
+**Focus Excerpt Wrapper**
+	<!-- Focus Excerpt Block -->
+	<div style="padding: .2em 1em .2em 1em; background-color: #efefef; font-style: italic; font-size: 12px;">
+		<p>{{Focus Excerpt}}</p>
+	</div>
+
+**Response Wrapper**
+	<!-- Response Block -->
+	<div style="margin-top: 1em;">
+		{{Response}}
+	</div>
+
+**Title Wrapper**
+		<!-- Title Block-->
+		<h1 style="font-weight: bold; font-size: 14px;">{{Title}}</h1>
+
+**Subtitle Wrapper**
+		<!-- Subtitle Block -->
+		<h2 style="font-weight: bold; font-size: 14px;">{{Subtitle}}</h2>
+
+**Response Paragraph Wrapper**
+		<!-- Response Paragraph -->
+		<p>{{Response Paragraph}}</p>
+
+**Word Count Wrapper**
+		<!-- Word Count Block -->
+		<p style="font-size: 10px;">Word count: {{Word Count}} (excluding references, and assignment text).</p>
+
+**Discussion Question Wrapper**
+		<!-- Discussion Question Block -->
+		<p>{{Discussion Question}}</p>
+
+**References Wrapper**
+	<!-- References Block -->
+	<hr>
+	<div style="margin-top: 1em; font-size: 12px;">
+		<p style=" text-align: center;"><strong>References</strong></p>
+		{{References}}
+	</div>
+	
+**Reference Paragraph Wrapper**:
+		<!-- Reference Paragraph -->
+		<p style="text-indent: -2em; padding-left: 2em;">{{author}} ({{year}}). <a style="text-decoration: none;" href="{{source_locator}}" target="_blank" rel="noreferrer noopener"><em>{{title}}</em></a>. {{publisher_text}}. {{source_locator}}</p>
+  
+---
